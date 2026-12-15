@@ -11,7 +11,7 @@
 git clone https://github.com/DarlingDowlin/gd-smart-home-rag.git<br>
 cd gd-smart-home-rag<br>
 python -m pip install -r requirements.txt<br>
-# 可选：复制一份 .env，填 DeepSeek key
+#可选：复制一份 .env，填 DeepSeek key
 copy .env.example .env<br>
 notepad .env<br>
 python app/server.py --port 8000<br>
