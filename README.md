@@ -8,7 +8,6 @@
 ![界面预览](docs/screenshot-home.png)
 
 初次部署需(Power Shell)：
-"
 git clone https://github.com/DarlingDowlin/gd-smart-home-rag.git
 cd gd-smart-home-rag
 python -m pip install -r requirements.txt
@@ -16,5 +15,5 @@ python -m pip install -r requirements.txt
 copy .env.example .env
 notepad .env
 python app/server.py --port 8000
-"
+
 
