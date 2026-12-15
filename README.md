@@ -12,7 +12,7 @@ Power Shell：<br>
 git clone https://github.com/DarlingDowlin/gd-smart-home-rag.git<br>
 cd gd-smart-home-rag<br>
 python -m pip install -r requirements.txt<br>
-#可选：复制一份 .env，填 api key
+#可选：复制一份 .env，填 api key<br>
 copy .env.example .env<br>
 notepad .env<br>
 python app/server.py --port 8000<br>
