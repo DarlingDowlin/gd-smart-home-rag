@@ -7,11 +7,12 @@
 
 ![界面预览](docs/screenshot-home.png)
 
-初次部署需(Power Shell)：
+仓库里没有包含依赖和模型，所以新电脑第一次运行要先安装依赖；第一次启动还会自动下载模型（约 370MB）。
+Power Shell：
 git clone https://github.com/DarlingDowlin/gd-smart-home-rag.git<br>
 cd gd-smart-home-rag<br>
 python -m pip install -r requirements.txt<br>
-#可选：复制一份 .env，填 DeepSeek key
+#可选：复制一份 .env，填 api key
 copy .env.example .env<br>
 notepad .env<br>
 python app/server.py --port 8000<br>
