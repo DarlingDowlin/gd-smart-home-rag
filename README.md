@@ -7,6 +7,4 @@
 
 ![界面预览](docs/screenshot-home.png)
 
-<details>
-<summary>问答结果截图</summary>
 
