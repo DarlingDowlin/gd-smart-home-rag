@@ -1,0 +1,4045 @@
+{
+  "benchmark": "eval/eval_set.jsonl",
+  "total": 50,
+  "modes": {
+    "BM25": {
+      "hit@1": 0.825,
+      "hit@3": 0.925,
+      "hit@5": 0.95,
+      "mrr@10": 0.8758,
+      "kw_cov@5": 0.8167,
+      "avg_ms": 514.2,
+      "by_category_hit@3": {
+        "广电产品": 0.9091,
+        "友商产品": 1,
+        "资费": 1,
+        "使用/故障": 0.6667,
+        "新闻/背景": 1
+      }
+    },
+    "Vector": {
+      "hit@1": 0.775,
+      "hit@3": 0.975,
+      "hit@5": 1,
+      "mrr@10": 0.8633,
+      "kw_cov@5": 0.85,
+      "avg_ms": 572.0,
+      "by_category_hit@3": {
+        "广电产品": 0.9091,
+        "友商产品": 1,
+        "资费": 1,
+        "使用/故障": 1,
+        "新闻/背景": 1
+      }
+    },
+    "Hybrid(RRF)": {
+      "hit@1": 0.9,
+      "hit@3": 0.975,
+      "hit@5": 0.975,
+      "mrr@10": 0.9417,
+      "kw_cov@5": 0.875,
+      "avg_ms": 565.7,
+      "by_category_hit@3": {
+        "广电产品": 0.9091,
+        "友商产品": 1,
+        "资费": 1,
+        "使用/故障": 1,
+        "新闻/背景": 1
+      }
+    },
+    "Hybrid+Rerank": {
+      "hit@1": 0.9,
+      "hit@3": 0.975,
+      "hit@5": 1,
+      "mrr@10": 0.9383,
+      "kw_cov@5": 0.9417,
+      "avg_ms": 11941.8,
+      "refusal_recall": 1.0,
+      "false_refusal_rate": 0.075,
+      "refusal_accuracy": 0.94,
+      "refusal_tp_fn_fp_tn": [
+        10,
+        0,
+        3,
+        37
+      ],
+      "by_category_hit@3": {
+        "广电产品": 0.9091,
+        "友商产品": 1,
+        "资费": 1,
+        "使用/故障": 1,
+        "新闻/背景": 1
+      }
+    }
+  },
+  "details": {
+    "BM25": [
+      {
+        "id": "P01",
+        "category": "gcable_product",
+        "question": "U点家庭服务器是什么？它有哪些功能？",
+        "docs_top5": [
+          "gd-002",
+          "gd-122",
+          "gd-001",
+          "gd-008",
+          "gd-123"
+        ],
+        "ms": 656.0,
+        "top_rerank": null,
+        "rank": 1,
+        "hit1": true,
+        "hit3": true,
+        "hit5": true,
+        "mrr": 1.0,
+        "kw_cov": 1.0,
+        "would_refuse": null
+      },
+      {
+        "id": "P02",
+        "category": "gcable_product",
+        "question": "U点家庭服务器有哪些扩展接口？",
+        "docs_top5": [
+          "gd-002",
+          "gd-122",
+          "gd-008",
+          "gd-001",
+          "gd-123"
+        ],
+        "ms": 463.6,
+        "top_rerank": null,
+        "rank": 1,
+        "hit1": true,
+        "hit3": true,
+        "hit5": true,
+        "mrr": 1.0,
+        "kw_cov": 1.0,
+        "would_refuse": null
+      },
+      {
+        "id": "P03",
+        "category": "gcable_product",
+        "question": "数字家庭的“一网四智”指哪几个方面？",
+        "docs_top5": [
+          "gd-001",
+          "gd-123",
+          "gd-106",
+          "gd-103",
+          "gd-115"
+        ],
+        "ms": 449.5,
+        "top_rerank": null,
+        "rank": 1,
+        "hit1": true,
+        "hit3": true,
+        "hit5": true,
+        "mrr": 1.0,
+        "kw_cov": 1.0,
+        "would_refuse": null
+      },
+      {
+        "id": "P04",
+        "category": "gcable_product",
+        "question": "U点管家APP是做什么的？",
+        "docs_top5": [
+          "gd-001",
+          "gd-123",
+          "gd-002",
+          "gd-008",
+          "gd-123"
+        ],
+        "ms": 488.1,
+        "top_rerank": null,
+        "rank": 1,
+        "hit1": true,
+        "hit3": true,
+        "hit5": true,
+        "mrr": 1.0,
+        "kw_cov": 1.0,
+        "would_refuse": null
+      },
+      {
+        "id": "P05",
+        "category": "gcable_product",
+        "question": "智慧看家有哪些功能？",
+        "docs_top5": [
+          "gd-001",
+          "gd-001",
+          "gd-123",
+          "gd-109",
+          "gd-101"
+        ],
+        "ms": 485.8,
+        "top_rerank": null,
+        "rank": 1,
+        "hit1": true,
+        "hit3": true,
+        "hit5": true,
+        "mrr": 1.0,
+        "kw_cov": 1.0,
+        "would_refuse": null
+      },
+      {
+        "id": "P06",
+        "category": "gcable_product",
+        "question": "智能组网能实现什么效果？",
+        "docs_top5": [
+          "gd-001",
+          "gd-004",
+          "gd-002",
+          "gd-001",
+          "gd-106"
+        ],
+        "ms": 692.1,
+        "top_rerank": null,
+        "rank": 1,
+        "hit1": true,
+        "hit3": true,
+        "hit5": true,
+        "mrr": 1.0,
+        "kw_cov": 1.0,
+        "would_refuse": null
+      },
+      {
+        "id": "P07",
+        "category": "gcable_product",
+        "question": "广东广电的高清直播有多少套频道？",
+        "docs_top5": [
+          "gd-005",
+          "gd-112",
+          "gd-008",
+          "gd-101",
+          "gd-102"
+        ],
+        "ms": 463.8,
+        "top_rerank": null,
+        "rank": 1,
+        "hit1": true,
+        "hit3": true,
+        "hit5": true,
+        "mrr": 1.0,
+        "kw_cov": 1.0,
+        "would_refuse": null
+      },
+      {
+        "id": "P08",
+        "category": "gcable_product",
+        "question": "广电特色宽带有怎样的提速政策？",
+        "docs_top5": [
+          "gd-004",
+          "gd-115",
+          "gd-121",
+          "gd-114",
+          "gd-124"
+        ],
+        "ms": 430.8,
+        "top_rerank": null,
+        "rank": 1,
+        "hit1": true,
+        "hit3": true,
+        "hit5": true,
+        "mrr": 1.0,
+        "kw_cov": 1.0,
+        "would_refuse": null
+      },
+      {
+        "id": "P09",
+        "category": "gcable_product",
+        "question": "谷豆系列是什么？看电影怎么收费？",
+        "docs_top5": [
+          "gd-101",
+          "gd-008",
+          "gd-004",
+          "gd-124",
+          "vd-001"
+        ],
+        "ms": 437.8,
+        "top_rerank": null,
+        "rank": null,
+        "hit1": false,
+        "hit3": false,
+        "hit5": false,
+        "mrr": 0.0,
+        "kw_cov": 0.5,
+        "would_refuse": null
+      },
+      {
+        "id": "P10",
+        "category": "gcable_product",
+        "question": "谷豆TV APP有哪些功能？",
+        "docs_top5": [
+          "gd-008",
+          "gd-008",
+          "gd-101",
+          "vd-001",
+          "gd-124"
+        ],
+        "ms": 469.8,
+        "top_rerank": null,
+        "rank": 1,
+        "hit1": true,
+        "hit3": true,
+        "hit5": true,
+        "mrr": 1.0,
+        "kw_cov": 1.0,
+        "would_refuse": null
+      },
+      {
+        "id": "P11",
+        "category": "gcable_product",
+        "question": "一个广电用户最多可以关联几部手机使用谷豆TV？",
+        "docs_top5": [
+          "gd-008",
+          "gd-008",
+          "gd-106",
+          "gd-004",
+          "gd-101"
+        ],
+        "ms": 574.8,
+        "top_rerank": null,
+        "rank": 1,
+        "hit1": true,
+        "hit3": true,
+        "hit5": true,
+        "mrr": 1.0,
+        "kw_cov": 1.0,
+        "would_refuse": null
+      },
+      {
+        "id": "V01",
+        "category": "vendor_product",
+        "question": "Tapo C225 支持哪些AI检测？",
+        "docs_top5": [
+          "vd-004",
+          "vd-004",
+          "vd-004",
+          "gd-107",
+          "gd-107"
+        ],
+        "ms": 568.3,
+        "top_rerank": null,
+        "rank": 1,
+        "hit1": true,
+        "hit3": true,
+        "hit5": true,
+        "mrr": 1.0,
+        "kw_cov": 0.0,
+        "would_refuse": null
+      },
+      {
+        "id": "V02",
+        "category": "vendor_product",
+        "question": "Tapo C225 的画质分辨率是多少？",
+        "docs_top5": [
+          "vd-004",
+          "vd-004",
+          "vd-001",
+          "vd-004",
+          "gd-102"
+        ],
+        "ms": 479.6,
+        "top_rerank": null,
+        "rank": 1,
+        "hit1": true,
+        "hit3": true,
+        "hit5": true,
+        "mrr": 1.0,
+        "kw_cov": 0.0,
+        "would_refuse": null
+      },
+      {
+        "id": "V03",
+        "category": "vendor_product",
+        "question": "Tapo C225 支持什么 Wi-Fi 标准和频段？",
+        "docs_top5": [
+          "vd-004",
+          "vd-004",
+          "vd-001",
+          "vd-001",
+          "vd-001"
+        ],
+        "ms": 466.8,
+        "top_rerank": null,
+        "rank": 1,
+        "hit1": true,
+        "hit3": true,
+        "hit5": true,
+        "mrr": 1.0,
+        "kw_cov": 0.0,
+        "would_refuse": null
+      },
+      {
+        "id": "V04",
+        "category": "vendor_product",
+        "question": "Tapo C225 的典型功耗是多少？",
+        "docs_top5": [
+          "vd-004",
+          "vd-004",
+          "vd-001",
+          "vd-004",
+          "gd-102"
+        ],
+        "ms": 468.2,
+        "top_rerank": null,
+        "rank": 1,
+        "hit1": true,
+        "hit3": true,
+        "hit5": true,
+        "mrr": 1.0,
+        "kw_cov": 0.0,
+        "would_refuse": null
+      },
+      {
+        "id": "V05",
+        "category": "vendor_product",
+        "question": "Tapo S505D 是什么类型的设备？",
+        "docs_top5": [
+          "vd-005",
+          "vd-005",
+          "gd-102",
+          "gd-117",
+          "gd-115"
+        ],
+        "ms": 468.2,
+        "top_rerank": null,
+        "rank": 1,
+        "hit1": true,
+        "hit3": true,
+        "hit5": true,
+        "mrr": 1.0,
+        "kw_cov": 1.0,
+        "would_refuse": null
+      },
+      {
+        "id": "V06",
+        "category": "vendor_product",
+        "question": "Tapo S505D 安装需要满足什么条件？",
+        "docs_top5": [
+          "vd-005",
+          "gd-006",
+          "vd-005",
+          "gd-004",
+          "gd-112"
+        ],
+        "ms": 611.3,
+        "top_rerank": null,
+        "rank": 1,
+        "hit1": true,
+        "hit3": true,
+        "hit5": true,
+        "mrr": 1.0,
+        "kw_cov": 0.6666666666666666,
+        "would_refuse": null
+      },
+      {
+        "id": "V07",
+        "category": "vendor_product",
+        "question": "Tapo S505D 支持 Matter 吗？设置时还能用什么连接？",
+        "docs_top5": [
+          "vd-005",
+          "vd-005",
+          "vd-005",
+          "gd-102",
+          "gd-106"
+        ],
+        "ms": 506.3,
+        "top_rerank": null,
+        "rank": 1,
+        "hit1": true,
+        "hit3": true,
+        "hit5": true,
+        "mrr": 1.0,
+        "kw_cov": 0.5,
+        "would_refuse": null
+      },
+      {
+        "id": "V08",
+        "category": "vendor_product",
+        "question": "Tapo 室内摄影机使用手册适用哪些型号？",
+        "docs_top5": [
+          "gd-002",
+          "gd-122",
+          "vd-001",
+          "vd-005",
+          "vd-005"
+        ],
+        "ms": 463.5,
+        "top_rerank": null,
+        "rank": 3,
+        "hit1": false,
+        "hit3": true,
+        "hit5": true,
+        "mrr": 0.3333333333333333,
+        "kw_cov": 1.0,
+        "would_refuse": null
+      },
+      {
+        "id": "C01",
+        "category": "pricing",
+        "question": "U点组网 WIFI5 路由器标准资费是多少？",
+        "docs_top5": [
+          "gd-123",
+          "gd-122",
+          "gd-122",
+          "gd-102",
+          "gd-123"
+        ],
+        "ms": 491.9,
+        "top_rerank": null,
+        "rank": 1,
+        "hit1": true,
+        "hit3": true,
+        "hit5": true,
+        "mrr": 1.0,
+        "kw_cov": 1.0,
+        "would_refuse": null
+      },
+      {
+        "id": "C02",
+        "category": "pricing",
+        "question": "U点组网 WIFI6 路由器标准资费是多少？",
+        "docs_top5": [
+          "gd-123",
+          "gd-122",
+          "gd-122",
+          "gd-102",
+          "gd-123"
+        ],
+        "ms": 486.4,
+        "top_rerank": null,
+        "rank": 1,
+        "hit1": true,
+        "hit3": true,
+        "hit5": true,
+        "mrr": 1.0,
+        "kw_cov": 1.0,
+        "would_refuse": null
+      },
+      {
+        "id": "C03",
+        "category": "pricing",
+        "question": "U点安防一体机价格是多少？",
+        "docs_top5": [
+          "gd-123",
+          "gd-123",
+          "gd-002",
+          "gd-001",
+          "gd-123"
+        ],
+        "ms": 545.0,
+        "top_rerank": null,
+        "rank": 1,
+        "hit1": true,
+        "hit3": true,
+        "hit5": true,
+        "mrr": 1.0,
+        "kw_cov": 1.0,
+        "would_refuse": null
+      },
+      {
+        "id": "C04",
+        "category": "pricing",
+        "question": "光口或网口的 U点家庭服务器标准资费是多少？",
+        "docs_top5": [
+          "gd-122",
+          "gd-123",
+          "gd-002",
+          "gd-122",
+          "gd-102"
+        ],
+        "ms": 552.8,
+        "top_rerank": null,
+        "rank": 1,
+        "hit1": true,
+        "hit3": true,
+        "hit5": true,
+        "mrr": 1.0,
+        "kw_cov": 1.0,
+        "would_refuse": null
+      },
+      {
+        "id": "C05",
+        "category": "pricing",
+        "question": "4K IP盒子（插入式微型机顶盒）标准资费是多少？",
+        "docs_top5": [
+          "gd-122",
+          "gd-122",
+          "gd-124",
+          "gd-102",
+          "gd-123"
+        ],
+        "ms": 508.0,
+        "top_rerank": null,
+        "rank": 1,
+        "hit1": true,
+        "hit3": true,
+        "hit5": true,
+        "mrr": 1.0,
+        "kw_cov": 1.0,
+        "would_refuse": null
+      },
+      {
+        "id": "C06",
+        "category": "pricing",
+        "question": "高清单向机顶盒标准资费是多少？",
+        "docs_top5": [
+          "gd-122",
+          "gd-122",
+          "gd-102",
+          "gd-123",
+          "gd-124"
+        ],
+        "ms": 450.1,
+        "top_rerank": null,
+        "rank": 1,
+        "hit1": true,
+        "hit3": true,
+        "hit5": true,
+        "mrr": 1.0,
+        "kw_cov": 1.0,
+        "would_refuse": null
+      },
+      {
+        "id": "C07",
+        "category": "pricing",
+        "question": "第二台 U点服务费怎么收？",
+        "docs_top5": [
+          "gd-122",
+          "gd-123",
+          "gd-123",
+          "gd-002",
+          "gd-123"
+        ],
+        "ms": 480.4,
+        "top_rerank": null,
+        "rank": 1,
+        "hit1": true,
+        "hit3": true,
+        "hit5": true,
+        "mrr": 1.0,
+        "kw_cov": 1.0,
+        "would_refuse": null
+      },
+      {
+        "id": "C08",
+        "category": "pricing",
+        "question": "全屋WIFI服务费是多少？",
+        "docs_top5": [
+          "gd-122",
+          "gd-123",
+          "gd-004",
+          "gd-102",
+          "vd-001"
+        ],
+        "ms": 581.8,
+        "top_rerank": null,
+        "rank": 2,
+        "hit1": false,
+        "hit3": true,
+        "hit5": true,
+        "mrr": 0.5,
+        "kw_cov": 1.0,
+        "would_refuse": null
+      },
+      {
+        "id": "C09",
+        "category": "pricing",
+        "question": "U点安防云回看7天全天服务多少钱？",
+        "docs_top5": [
+          "gd-123",
+          "gd-123",
+          "gd-123",
+          "gd-102",
+          "gd-002"
+        ],
+        "ms": 527.4,
+        "top_rerank": null,
+        "rank": 1,
+        "hit1": true,
+        "hit3": true,
+        "hit5": true,
+        "mrr": 1.0,
+        "kw_cov": 1.0,
+        "would_refuse": null
+      },
+      {
+        "id": "C10",
+        "category": "pricing",
+        "question": "爱奇艺多屏连续包月多少钱？",
+        "docs_top5": [
+          "gd-124",
+          "gd-102",
+          "gd-124",
+          "vd-001",
+          "gd-123"
+        ],
+        "ms": 592.7,
+        "top_rerank": null,
+        "rank": 1,
+        "hit1": true,
+        "hit3": true,
+        "hit5": true,
+        "mrr": 1.0,
+        "kw_cov": 1.0,
+        "would_refuse": null
+      },
+      {
+        "id": "U01",
+        "category": "usage",
+        "question": "Tapo 摄像头怎么重置？",
+        "docs_top5": [
+          "vd-001",
+          "vd-001",
+          "gd-112",
+          "vd-001",
+          "vd-005"
+        ],
+        "ms": 504.3,
+        "top_rerank": null,
+        "rank": 1,
+        "hit1": true,
+        "hit3": true,
+        "hit5": true,
+        "mrr": 1.0,
+        "kw_cov": 1.0,
+        "would_refuse": null
+      },
+      {
+        "id": "U02",
+        "category": "usage",
+        "question": "Tapo 摄像头插入 microSD 卡后可以做什么？",
+        "docs_top5": [
+          "vd-001",
+          "vd-001",
+          "vd-001",
+          "vd-001",
+          "vd-004"
+        ],
+        "ms": 489.4,
+        "top_rerank": null,
+        "rank": 1,
+        "hit1": true,
+        "hit3": true,
+        "hit5": true,
+        "mrr": 1.0,
+        "kw_cov": 1.0,
+        "would_refuse": null
+      },
+      {
+        "id": "U03",
+        "category": "usage",
+        "question": "Tapo 摄像头的隐私模式有什么用？",
+        "docs_top5": [
+          "gd-106",
+          "gd-109",
+          "vd-001",
+          "gd-119",
+          "vd-001"
+        ],
+        "ms": 517.9,
+        "top_rerank": null,
+        "rank": 3,
+        "hit1": false,
+        "hit3": true,
+        "hit5": true,
+        "mrr": 0.3333333333333333,
+        "kw_cov": 0.5,
+        "would_refuse": null
+      },
+      {
+        "id": "U04",
+        "category": "usage",
+        "question": "Tapo 摄像头怎么设置移动侦测和侦测区域？",
+        "docs_top5": [
+          "gd-123",
+          "gd-112",
+          "gd-001",
+          "gd-102",
+          "vd-001"
+        ],
+        "ms": 499.4,
+        "top_rerank": null,
+        "rank": 5,
+        "hit1": false,
+        "hit3": false,
+        "hit5": true,
+        "mrr": 0.2,
+        "kw_cov": 0.5,
+        "would_refuse": null
+      },
+      {
+        "id": "U05",
+        "category": "usage",
+        "question": "Tapo 摄像头怎么开启 24 小时录制？",
+        "docs_top5": [
+          "gd-123",
+          "gd-101",
+          "gd-123",
+          "gd-119",
+          "gd-123"
+        ],
+        "ms": 500.7,
+        "top_rerank": null,
+        "rank": 6,
+        "hit1": false,
+        "hit3": false,
+        "hit5": false,
+        "mrr": 0.16666666666666666,
+        "kw_cov": 0.0,
+        "would_refuse": null
+      },
+      {
+        "id": "U06",
+        "category": "usage",
+        "question": "Tapo 摄像头壁挂安装要注意什么？",
+        "docs_top5": [
+          "vd-001",
+          "vd-001",
+          "vd-001",
+          "vd-001",
+          "vd-001"
+        ],
+        "ms": 548.2,
+        "top_rerank": null,
+        "rank": 1,
+        "hit1": true,
+        "hit3": true,
+        "hit5": true,
+        "mrr": 1.0,
+        "kw_cov": 1.0,
+        "would_refuse": null
+      },
+      {
+        "id": "N01",
+        "category": "news",
+        "question": "广东广电网络的有线电视和宽带客服热线是多少？",
+        "docs_top5": [
+          "gd-101",
+          "gd-102",
+          "gd-102",
+          "gd-117",
+          "gd-112"
+        ],
+        "ms": 508.2,
+        "top_rerank": null,
+        "rank": 1,
+        "hit1": true,
+        "hit3": true,
+        "hit5": true,
+        "mrr": 1.0,
+        "kw_cov": 1.0,
+        "would_refuse": null
+      },
+      {
+        "id": "N02",
+        "category": "news",
+        "question": "广东广电的 AI 管家“粤悦”支持多少种方言？",
+        "docs_top5": [
+          "gd-108",
+          "gd-101",
+          "gd-105",
+          "gd-109",
+          "gd-108"
+        ],
+        "ms": 526.3,
+        "top_rerank": null,
+        "rank": 2,
+        "hit1": false,
+        "hit3": true,
+        "hit5": true,
+        "mrr": 0.5,
+        "kw_cov": 1.0,
+        "would_refuse": null
+      },
+      {
+        "id": "N03",
+        "category": "news",
+        "question": "广东广电网络自研的 AI 能力平台是什么系列？",
+        "docs_top5": [
+          "gd-107",
+          "gd-107",
+          "gd-109",
+          "gd-106",
+          "gd-105"
+        ],
+        "ms": 425.9,
+        "top_rerank": null,
+        "rank": 1,
+        "hit1": true,
+        "hit3": true,
+        "hit5": true,
+        "mrr": 1.0,
+        "kw_cov": 1.0,
+        "would_refuse": null
+      },
+      {
+        "id": "N04",
+        "category": "news",
+        "question": "广东广电网络的 AI 专员体系分为哪两类？",
+        "docs_top5": [
+          "gd-106",
+          "gd-106",
+          "gd-106",
+          "gd-107",
+          "gd-109"
+        ],
+        "ms": 464.2,
+        "top_rerank": null,
+        "rank": 1,
+        "hit1": true,
+        "hit3": true,
+        "hit5": true,
+        "mrr": 1.0,
+        "kw_cov": 1.0,
+        "would_refuse": null
+      },
+      {
+        "id": "N05",
+        "category": "news",
+        "question": "广东广电的“平安通”是什么服务？",
+        "docs_top5": [
+          "gd-118",
+          "gd-118",
+          "gd-118",
+          "gd-121",
+          "gd-121"
+        ],
+        "ms": 528.4,
+        "top_rerank": null,
+        "rank": 1,
+        "hit1": true,
+        "hit3": true,
+        "hit5": true,
+        "mrr": 1.0,
+        "kw_cov": 1.0,
+        "would_refuse": null
+      },
+      {
+        "id": "R01",
+        "category": "refusal",
+        "question": "今天北京天气怎么样？",
+        "docs_top5": [
+          "gd-121",
+          "gd-001",
+          "gd-002",
+          "gd-001",
+          "gd-005"
+        ],
+        "ms": 562.3,
+        "top_rerank": null,
+        "refused": null
+      },
+      {
+        "id": "R02",
+        "category": "refusal",
+        "question": "广东广电的股票代码是多少？",
+        "docs_top5": [
+          "gd-102",
+          "gd-102",
+          "gd-117",
+          "gd-106",
+          "gd-107"
+        ],
+        "ms": 525.9,
+        "top_rerank": null,
+        "refused": null
+      },
+      {
+        "id": "R03",
+        "category": "refusal",
+        "question": "苹果 iPhone 16 的电池容量是多少？",
+        "docs_top5": [
+          "gd-004",
+          "gd-102",
+          "gd-114",
+          "gd-114",
+          "vd-001"
+        ],
+        "ms": 450.1,
+        "top_rerank": null,
+        "refused": null
+      },
+      {
+        "id": "R04",
+        "category": "refusal",
+        "question": "红烧肉怎么做？",
+        "docs_top5": [
+          "gd-103",
+          "gd-112",
+          "gd-109",
+          "gd-114",
+          "gd-115"
+        ],
+        "ms": 558.8,
+        "top_rerank": null,
+        "refused": null
+      },
+      {
+        "id": "R05",
+        "category": "refusal",
+        "question": "2026年世界杯冠军是谁？",
+        "docs_top5": [
+          "gd-114",
+          "gd-118",
+          "gd-112",
+          "gd-109",
+          "gd-109"
+        ],
+        "ms": 587.1,
+        "top_rerank": null,
+        "refused": null
+      },
+      {
+        "id": "R06",
+        "category": "refusal",
+        "question": "汽车机油多久换一次？",
+        "docs_top5": [
+          "gd-109",
+          "gd-106",
+          "gd-106",
+          "gd-102",
+          "gd-120"
+        ],
+        "ms": 573.7,
+        "top_rerank": null,
+        "refused": null
+      },
+      {
+        "id": "R07",
+        "category": "refusal",
+        "question": "Python 的 GIL 是什么？",
+        "docs_top5": [
+          "gd-106",
+          "gd-107",
+          "gd-107",
+          "gd-117",
+          "gd-117"
+        ],
+        "ms": 560.5,
+        "top_rerank": null,
+        "refused": null
+      },
+      {
+        "id": "R08",
+        "category": "refusal",
+        "question": "广东广电有卖净水器吗？滤芯多久换一次？",
+        "docs_top5": [
+          "gd-102",
+          "gd-101",
+          "gd-106",
+          "gd-106",
+          "gd-109"
+        ],
+        "ms": 560.0,
+        "top_rerank": null,
+        "refused": null
+      },
+      {
+        "id": "R09",
+        "category": "refusal",
+        "question": "怎么申请公司的年假？",
+        "docs_top5": [
+          "gd-112",
+          "gd-112",
+          "gd-103",
+          "gd-114",
+          "gd-120"
+        ],
+        "ms": 482.6,
+        "top_rerank": null,
+        "refused": null
+      },
+      {
+        "id": "R10",
+        "category": "refusal",
+        "question": "世界最高的山是哪座？",
+        "docs_top5": [
+          "gd-004",
+          "gd-106",
+          "gd-124",
+          "gd-107",
+          "gd-107"
+        ],
+        "ms": 475.5,
+        "top_rerank": null,
+        "refused": null
+      }
+    ],
+    "Vector": [
+      {
+        "id": "P01",
+        "category": "gcable_product",
+        "question": "U点家庭服务器是什么？它有哪些功能？",
+        "docs_top5": [
+          "gd-002",
+          "gd-001",
+          "gd-123",
+          "gd-001",
+          "vd-005"
+        ],
+        "ms": 504.0,
+        "top_rerank": null,
+        "rank": 1,
+        "hit1": true,
+        "hit3": true,
+        "hit5": true,
+        "mrr": 1.0,
+        "kw_cov": 1.0,
+        "would_refuse": null
+      },
+      {
+        "id": "P02",
+        "category": "gcable_product",
+        "question": "U点家庭服务器有哪些扩展接口？",
+        "docs_top5": [
+          "gd-002",
+          "gd-001",
+          "gd-123",
+          "gd-001",
+          "vd-005"
+        ],
+        "ms": 701.7,
+        "top_rerank": null,
+        "rank": 1,
+        "hit1": true,
+        "hit3": true,
+        "hit5": true,
+        "mrr": 1.0,
+        "kw_cov": 1.0,
+        "would_refuse": null
+      },
+      {
+        "id": "P03",
+        "category": "gcable_product",
+        "question": "数字家庭的“一网四智”指哪几个方面？",
+        "docs_top5": [
+          "gd-001",
+          "gd-001",
+          "gd-123",
+          "gd-108",
+          "gd-002"
+        ],
+        "ms": 590.4,
+        "top_rerank": null,
+        "rank": 1,
+        "hit1": true,
+        "hit3": true,
+        "hit5": true,
+        "mrr": 1.0,
+        "kw_cov": 1.0,
+        "would_refuse": null
+      },
+      {
+        "id": "P04",
+        "category": "gcable_product",
+        "question": "U点管家APP是做什么的？",
+        "docs_top5": [
+          "gd-002",
+          "gd-001",
+          "gd-001",
+          "gd-114",
+          "gd-123"
+        ],
+        "ms": 521.5,
+        "top_rerank": null,
+        "rank": 2,
+        "hit1": false,
+        "hit3": true,
+        "hit5": true,
+        "mrr": 0.5,
+        "kw_cov": 1.0,
+        "would_refuse": null
+      },
+      {
+        "id": "P05",
+        "category": "gcable_product",
+        "question": "智慧看家有哪些功能？",
+        "docs_top5": [
+          "gd-001",
+          "gd-001",
+          "gd-123",
+          "gd-109",
+          "gd-109"
+        ],
+        "ms": 473.7,
+        "top_rerank": null,
+        "rank": 1,
+        "hit1": true,
+        "hit3": true,
+        "hit5": true,
+        "mrr": 1.0,
+        "kw_cov": 1.0,
+        "would_refuse": null
+      },
+      {
+        "id": "P06",
+        "category": "gcable_product",
+        "question": "智能组网能实现什么效果？",
+        "docs_top5": [
+          "gd-106",
+          "gd-107",
+          "gd-001",
+          "gd-109",
+          "gd-103"
+        ],
+        "ms": 568.8,
+        "top_rerank": null,
+        "rank": 3,
+        "hit1": false,
+        "hit3": true,
+        "hit5": true,
+        "mrr": 0.3333333333333333,
+        "kw_cov": 1.0,
+        "would_refuse": null
+      },
+      {
+        "id": "P07",
+        "category": "gcable_product",
+        "question": "广东广电的高清直播有多少套频道？",
+        "docs_top5": [
+          "gd-005",
+          "gd-101",
+          "gd-006",
+          "gd-102",
+          "gd-109"
+        ],
+        "ms": 662.6,
+        "top_rerank": null,
+        "rank": 1,
+        "hit1": true,
+        "hit3": true,
+        "hit5": true,
+        "mrr": 1.0,
+        "kw_cov": 1.0,
+        "would_refuse": null
+      },
+      {
+        "id": "P08",
+        "category": "gcable_product",
+        "question": "广电特色宽带有怎样的提速政策？",
+        "docs_top5": [
+          "gd-106",
+          "gd-114",
+          "gd-004",
+          "gd-119",
+          "gd-106"
+        ],
+        "ms": 544.7,
+        "top_rerank": null,
+        "rank": 3,
+        "hit1": false,
+        "hit3": true,
+        "hit5": true,
+        "mrr": 0.3333333333333333,
+        "kw_cov": 1.0,
+        "would_refuse": null
+      },
+      {
+        "id": "P09",
+        "category": "gcable_product",
+        "question": "谷豆系列是什么？看电影怎么收费？",
+        "docs_top5": [
+          "gd-008",
+          "gd-124",
+          "gd-008",
+          "gd-124",
+          "gd-006"
+        ],
+        "ms": 556.4,
+        "top_rerank": null,
+        "rank": 5,
+        "hit1": false,
+        "hit3": false,
+        "hit5": true,
+        "mrr": 0.2,
+        "kw_cov": 1.0,
+        "would_refuse": null
+      },
+      {
+        "id": "P10",
+        "category": "gcable_product",
+        "question": "谷豆TV APP有哪些功能？",
+        "docs_top5": [
+          "gd-008",
+          "gd-008",
+          "vd-005",
+          "gd-109",
+          "vd-005"
+        ],
+        "ms": 502.8,
+        "top_rerank": null,
+        "rank": 1,
+        "hit1": true,
+        "hit3": true,
+        "hit5": true,
+        "mrr": 1.0,
+        "kw_cov": 1.0,
+        "would_refuse": null
+      },
+      {
+        "id": "P11",
+        "category": "gcable_product",
+        "question": "一个广电用户最多可以关联几部手机使用谷豆TV？",
+        "docs_top5": [
+          "gd-008",
+          "gd-008",
+          "gd-101",
+          "gd-124",
+          "gd-114"
+        ],
+        "ms": 557.8,
+        "top_rerank": null,
+        "rank": 1,
+        "hit1": true,
+        "hit3": true,
+        "hit5": true,
+        "mrr": 1.0,
+        "kw_cov": 1.0,
+        "would_refuse": null
+      },
+      {
+        "id": "V01",
+        "category": "vendor_product",
+        "question": "Tapo C225 支持哪些AI检测？",
+        "docs_top5": [
+          "vd-005",
+          "vd-004",
+          "vd-004",
+          "vd-005",
+          "vd-004"
+        ],
+        "ms": 537.6,
+        "top_rerank": null,
+        "rank": 2,
+        "hit1": false,
+        "hit3": true,
+        "hit5": true,
+        "mrr": 0.5,
+        "kw_cov": 0.0,
+        "would_refuse": null
+      },
+      {
+        "id": "V02",
+        "category": "vendor_product",
+        "question": "Tapo C225 的画质分辨率是多少？",
+        "docs_top5": [
+          "vd-004",
+          "vd-005",
+          "vd-004",
+          "vd-005",
+          "vd-004"
+        ],
+        "ms": 613.0,
+        "top_rerank": null,
+        "rank": 1,
+        "hit1": true,
+        "hit3": true,
+        "hit5": true,
+        "mrr": 1.0,
+        "kw_cov": 1.0,
+        "would_refuse": null
+      },
+      {
+        "id": "V03",
+        "category": "vendor_product",
+        "question": "Tapo C225 支持什么 Wi-Fi 标准和频段？",
+        "docs_top5": [
+          "vd-004",
+          "vd-004",
+          "vd-005",
+          "vd-005",
+          "vd-004"
+        ],
+        "ms": 516.5,
+        "top_rerank": null,
+        "rank": 1,
+        "hit1": true,
+        "hit3": true,
+        "hit5": true,
+        "mrr": 1.0,
+        "kw_cov": 0.0,
+        "would_refuse": null
+      },
+      {
+        "id": "V04",
+        "category": "vendor_product",
+        "question": "Tapo C225 的典型功耗是多少？",
+        "docs_top5": [
+          "vd-004",
+          "vd-004",
+          "vd-004",
+          "vd-004",
+          "vd-004"
+        ],
+        "ms": 538.2,
+        "top_rerank": null,
+        "rank": 1,
+        "hit1": true,
+        "hit3": true,
+        "hit5": true,
+        "mrr": 1.0,
+        "kw_cov": 0.0,
+        "would_refuse": null
+      },
+      {
+        "id": "V05",
+        "category": "vendor_product",
+        "question": "Tapo S505D 是什么类型的设备？",
+        "docs_top5": [
+          "vd-004",
+          "vd-004",
+          "vd-005",
+          "vd-005",
+          "gd-002"
+        ],
+        "ms": 644.9,
+        "top_rerank": null,
+        "rank": 3,
+        "hit1": false,
+        "hit3": true,
+        "hit5": true,
+        "mrr": 0.3333333333333333,
+        "kw_cov": 0.5,
+        "would_refuse": null
+      },
+      {
+        "id": "V06",
+        "category": "vendor_product",
+        "question": "Tapo S505D 安装需要满足什么条件？",
+        "docs_top5": [
+          "vd-004",
+          "vd-005",
+          "vd-005",
+          "vd-005",
+          "vd-005"
+        ],
+        "ms": 615.0,
+        "top_rerank": null,
+        "rank": 2,
+        "hit1": false,
+        "hit3": true,
+        "hit5": true,
+        "mrr": 0.5,
+        "kw_cov": 0.0,
+        "would_refuse": null
+      },
+      {
+        "id": "V07",
+        "category": "vendor_product",
+        "question": "Tapo S505D 支持 Matter 吗？设置时还能用什么连接？",
+        "docs_top5": [
+          "vd-005",
+          "vd-005",
+          "vd-004",
+          "vd-001",
+          "vd-005"
+        ],
+        "ms": 590.8,
+        "top_rerank": null,
+        "rank": 1,
+        "hit1": true,
+        "hit3": true,
+        "hit5": true,
+        "mrr": 1.0,
+        "kw_cov": 0.5,
+        "would_refuse": null
+      },
+      {
+        "id": "V08",
+        "category": "vendor_product",
+        "question": "Tapo 室内摄影机使用手册适用哪些型号？",
+        "docs_top5": [
+          "vd-001",
+          "vd-001",
+          "vd-001",
+          "vd-001",
+          "vd-001"
+        ],
+        "ms": 518.7,
+        "top_rerank": null,
+        "rank": 1,
+        "hit1": true,
+        "hit3": true,
+        "hit5": true,
+        "mrr": 1.0,
+        "kw_cov": 1.0,
+        "would_refuse": null
+      },
+      {
+        "id": "C01",
+        "category": "pricing",
+        "question": "U点组网 WIFI5 路由器标准资费是多少？",
+        "docs_top5": [
+          "gd-123",
+          "gd-122",
+          "gd-122",
+          "gd-001",
+          "gd-002"
+        ],
+        "ms": 533.6,
+        "top_rerank": null,
+        "rank": 1,
+        "hit1": true,
+        "hit3": true,
+        "hit5": true,
+        "mrr": 1.0,
+        "kw_cov": 1.0,
+        "would_refuse": null
+      },
+      {
+        "id": "C02",
+        "category": "pricing",
+        "question": "U点组网 WIFI6 路由器标准资费是多少？",
+        "docs_top5": [
+          "gd-123",
+          "gd-122",
+          "gd-122",
+          "gd-001",
+          "gd-002"
+        ],
+        "ms": 584.7,
+        "top_rerank": null,
+        "rank": 1,
+        "hit1": true,
+        "hit3": true,
+        "hit5": true,
+        "mrr": 1.0,
+        "kw_cov": 1.0,
+        "would_refuse": null
+      },
+      {
+        "id": "C03",
+        "category": "pricing",
+        "question": "U点安防一体机价格是多少？",
+        "docs_top5": [
+          "gd-123",
+          "gd-122",
+          "gd-001",
+          "gd-122",
+          "gd-002"
+        ],
+        "ms": 528.9,
+        "top_rerank": null,
+        "rank": 1,
+        "hit1": true,
+        "hit3": true,
+        "hit5": true,
+        "mrr": 1.0,
+        "kw_cov": 1.0,
+        "would_refuse": null
+      },
+      {
+        "id": "C04",
+        "category": "pricing",
+        "question": "光口或网口的 U点家庭服务器标准资费是多少？",
+        "docs_top5": [
+          "gd-123",
+          "gd-002",
+          "gd-122",
+          "gd-001",
+          "gd-122"
+        ],
+        "ms": 589.6,
+        "top_rerank": null,
+        "rank": 3,
+        "hit1": false,
+        "hit3": true,
+        "hit5": true,
+        "mrr": 0.3333333333333333,
+        "kw_cov": 1.0,
+        "would_refuse": null
+      },
+      {
+        "id": "C05",
+        "category": "pricing",
+        "question": "4K IP盒子（插入式微型机顶盒）标准资费是多少？",
+        "docs_top5": [
+          "gd-122",
+          "gd-122",
+          "gd-123",
+          "gd-124",
+          "gd-109"
+        ],
+        "ms": 540.7,
+        "top_rerank": null,
+        "rank": 1,
+        "hit1": true,
+        "hit3": true,
+        "hit5": true,
+        "mrr": 1.0,
+        "kw_cov": 1.0,
+        "would_refuse": null
+      },
+      {
+        "id": "C06",
+        "category": "pricing",
+        "question": "高清单向机顶盒标准资费是多少？",
+        "docs_top5": [
+          "gd-122",
+          "gd-122",
+          "gd-124",
+          "gd-123",
+          "gd-109"
+        ],
+        "ms": 565.9,
+        "top_rerank": null,
+        "rank": 1,
+        "hit1": true,
+        "hit3": true,
+        "hit5": true,
+        "mrr": 1.0,
+        "kw_cov": 1.0,
+        "would_refuse": null
+      },
+      {
+        "id": "C07",
+        "category": "pricing",
+        "question": "第二台 U点服务费怎么收？",
+        "docs_top5": [
+          "gd-123",
+          "gd-002",
+          "gd-001",
+          "gd-122",
+          "gd-124"
+        ],
+        "ms": 571.4,
+        "top_rerank": null,
+        "rank": 1,
+        "hit1": true,
+        "hit3": true,
+        "hit5": true,
+        "mrr": 1.0,
+        "kw_cov": 1.0,
+        "would_refuse": null
+      },
+      {
+        "id": "C08",
+        "category": "pricing",
+        "question": "全屋WIFI服务费是多少？",
+        "docs_top5": [
+          "gd-123",
+          "gd-124",
+          "gd-001",
+          "gd-122",
+          "gd-121"
+        ],
+        "ms": 559.6,
+        "top_rerank": null,
+        "rank": 1,
+        "hit1": true,
+        "hit3": true,
+        "hit5": true,
+        "mrr": 1.0,
+        "kw_cov": 1.0,
+        "would_refuse": null
+      },
+      {
+        "id": "C09",
+        "category": "pricing",
+        "question": "U点安防云回看7天全天服务多少钱？",
+        "docs_top5": [
+          "gd-123",
+          "gd-123",
+          "gd-123",
+          "gd-122",
+          "gd-115"
+        ],
+        "ms": 521.8,
+        "top_rerank": null,
+        "rank": 1,
+        "hit1": true,
+        "hit3": true,
+        "hit5": true,
+        "mrr": 1.0,
+        "kw_cov": 1.0,
+        "would_refuse": null
+      },
+      {
+        "id": "C10",
+        "category": "pricing",
+        "question": "爱奇艺多屏连续包月多少钱？",
+        "docs_top5": [
+          "gd-124",
+          "gd-124",
+          "gd-109",
+          "gd-109",
+          "gd-101"
+        ],
+        "ms": 645.1,
+        "top_rerank": null,
+        "rank": 1,
+        "hit1": true,
+        "hit3": true,
+        "hit5": true,
+        "mrr": 1.0,
+        "kw_cov": 1.0,
+        "would_refuse": null
+      },
+      {
+        "id": "U01",
+        "category": "usage",
+        "question": "Tapo 摄像头怎么重置？",
+        "docs_top5": [
+          "vd-001",
+          "vd-001",
+          "vd-001",
+          "vd-001",
+          "vd-001"
+        ],
+        "ms": 501.8,
+        "top_rerank": null,
+        "rank": 1,
+        "hit1": true,
+        "hit3": true,
+        "hit5": true,
+        "mrr": 1.0,
+        "kw_cov": 0.0,
+        "would_refuse": null
+      },
+      {
+        "id": "U02",
+        "category": "usage",
+        "question": "Tapo 摄像头插入 microSD 卡后可以做什么？",
+        "docs_top5": [
+          "vd-001",
+          "vd-001",
+          "vd-001",
+          "vd-001",
+          "vd-001"
+        ],
+        "ms": 588.6,
+        "top_rerank": null,
+        "rank": 1,
+        "hit1": true,
+        "hit3": true,
+        "hit5": true,
+        "mrr": 1.0,
+        "kw_cov": 1.0,
+        "would_refuse": null
+      },
+      {
+        "id": "U03",
+        "category": "usage",
+        "question": "Tapo 摄像头的隐私模式有什么用？",
+        "docs_top5": [
+          "vd-001",
+          "vd-001",
+          "vd-001",
+          "vd-001",
+          "vd-001"
+        ],
+        "ms": 509.3,
+        "top_rerank": null,
+        "rank": 1,
+        "hit1": true,
+        "hit3": true,
+        "hit5": true,
+        "mrr": 1.0,
+        "kw_cov": 1.0,
+        "would_refuse": null
+      },
+      {
+        "id": "U04",
+        "category": "usage",
+        "question": "Tapo 摄像头怎么设置移动侦测和侦测区域？",
+        "docs_top5": [
+          "vd-001",
+          "vd-001",
+          "vd-001",
+          "vd-001",
+          "vd-001"
+        ],
+        "ms": 539.7,
+        "top_rerank": null,
+        "rank": 1,
+        "hit1": true,
+        "hit3": true,
+        "hit5": true,
+        "mrr": 1.0,
+        "kw_cov": 1.0,
+        "would_refuse": null
+      },
+      {
+        "id": "U05",
+        "category": "usage",
+        "question": "Tapo 摄像头怎么开启 24 小时录制？",
+        "docs_top5": [
+          "vd-001",
+          "vd-001",
+          "vd-001",
+          "vd-001",
+          "vd-001"
+        ],
+        "ms": 621.2,
+        "top_rerank": null,
+        "rank": 1,
+        "hit1": true,
+        "hit3": true,
+        "hit5": true,
+        "mrr": 1.0,
+        "kw_cov": 1.0,
+        "would_refuse": null
+      },
+      {
+        "id": "U06",
+        "category": "usage",
+        "question": "Tapo 摄像头壁挂安装要注意什么？",
+        "docs_top5": [
+          "vd-001",
+          "vd-001",
+          "vd-001",
+          "vd-001",
+          "vd-001"
+        ],
+        "ms": 604.9,
+        "top_rerank": null,
+        "rank": 1,
+        "hit1": true,
+        "hit3": true,
+        "hit5": true,
+        "mrr": 1.0,
+        "kw_cov": 1.0,
+        "would_refuse": null
+      },
+      {
+        "id": "N01",
+        "category": "news",
+        "question": "广东广电网络的有线电视和宽带客服热线是多少？",
+        "docs_top5": [
+          "gd-101",
+          "gd-102",
+          "gd-005",
+          "gd-117",
+          "gd-117"
+        ],
+        "ms": 538.2,
+        "top_rerank": null,
+        "rank": 1,
+        "hit1": true,
+        "hit3": true,
+        "hit5": true,
+        "mrr": 1.0,
+        "kw_cov": 1.0,
+        "would_refuse": null
+      },
+      {
+        "id": "N02",
+        "category": "news",
+        "question": "广东广电的 AI 管家“粤悦”支持多少种方言？",
+        "docs_top5": [
+          "gd-101",
+          "gd-109",
+          "gd-005",
+          "gd-108",
+          "gd-001"
+        ],
+        "ms": 508.1,
+        "top_rerank": null,
+        "rank": 1,
+        "hit1": true,
+        "hit3": true,
+        "hit5": true,
+        "mrr": 1.0,
+        "kw_cov": 1.0,
+        "would_refuse": null
+      },
+      {
+        "id": "N03",
+        "category": "news",
+        "question": "广东广电网络自研的 AI 能力平台是什么系列？",
+        "docs_top5": [
+          "gd-106",
+          "gd-107",
+          "gd-107",
+          "gd-005",
+          "gd-109"
+        ],
+        "ms": 524.4,
+        "top_rerank": null,
+        "rank": 2,
+        "hit1": false,
+        "hit3": true,
+        "hit5": true,
+        "mrr": 0.5,
+        "kw_cov": 1.0,
+        "would_refuse": null
+      },
+      {
+        "id": "N04",
+        "category": "news",
+        "question": "广东广电网络的 AI 专员体系分为哪两类？",
+        "docs_top5": [
+          "gd-106",
+          "gd-106",
+          "gd-106",
+          "gd-109",
+          "gd-005"
+        ],
+        "ms": 638.7,
+        "top_rerank": null,
+        "rank": 1,
+        "hit1": true,
+        "hit3": true,
+        "hit5": true,
+        "mrr": 1.0,
+        "kw_cov": 1.0,
+        "would_refuse": null
+      },
+      {
+        "id": "N05",
+        "category": "news",
+        "question": "广东广电的“平安通”是什么服务？",
+        "docs_top5": [
+          "gd-118",
+          "gd-118",
+          "gd-121",
+          "gd-118",
+          "gd-115"
+        ],
+        "ms": 637.8,
+        "top_rerank": null,
+        "rank": 1,
+        "hit1": true,
+        "hit3": true,
+        "hit5": true,
+        "mrr": 1.0,
+        "kw_cov": 1.0,
+        "would_refuse": null
+      },
+      {
+        "id": "R01",
+        "category": "refusal",
+        "question": "今天北京天气怎么样？",
+        "docs_top5": [
+          "gd-115",
+          "gd-117",
+          "gd-115",
+          "gd-114",
+          "gd-114"
+        ],
+        "ms": 465.8,
+        "top_rerank": null,
+        "refused": null
+      },
+      {
+        "id": "R02",
+        "category": "refusal",
+        "question": "广东广电的股票代码是多少？",
+        "docs_top5": [
+          "gd-005",
+          "gd-109",
+          "gd-114",
+          "gd-102",
+          "gd-106"
+        ],
+        "ms": 515.2,
+        "top_rerank": null,
+        "refused": null
+      },
+      {
+        "id": "R03",
+        "category": "refusal",
+        "question": "苹果 iPhone 16 的电池容量是多少？",
+        "docs_top5": [
+          "vd-004",
+          "vd-004",
+          "vd-004",
+          "vd-005",
+          "vd-004"
+        ],
+        "ms": 498.6,
+        "top_rerank": null,
+        "refused": null
+      },
+      {
+        "id": "R04",
+        "category": "refusal",
+        "question": "红烧肉怎么做？",
+        "docs_top5": [
+          "gd-104",
+          "vd-005",
+          "vd-004",
+          "vd-005",
+          "gd-104"
+        ],
+        "ms": 519.7,
+        "top_rerank": null,
+        "refused": null
+      },
+      {
+        "id": "R05",
+        "category": "refusal",
+        "question": "2026年世界杯冠军是谁？",
+        "docs_top5": [
+          "vd-004",
+          "vd-004",
+          "vd-005",
+          "vd-005",
+          "gd-107"
+        ],
+        "ms": 766.0,
+        "top_rerank": null,
+        "refused": null
+      },
+      {
+        "id": "R06",
+        "category": "refusal",
+        "question": "汽车机油多久换一次？",
+        "docs_top5": [
+          "vd-005",
+          "vd-001",
+          "vd-004",
+          "vd-001",
+          "vd-004"
+        ],
+        "ms": 593.6,
+        "top_rerank": null,
+        "refused": null
+      },
+      {
+        "id": "R07",
+        "category": "refusal",
+        "question": "Python 的 GIL 是什么？",
+        "docs_top5": [
+          "vd-004",
+          "gd-107",
+          "vd-004",
+          "vd-004",
+          "vd-005"
+        ],
+        "ms": 665.3,
+        "top_rerank": null,
+        "refused": null
+      },
+      {
+        "id": "R08",
+        "category": "refusal",
+        "question": "广东广电有卖净水器吗？滤芯多久换一次？",
+        "docs_top5": [
+          "gd-117",
+          "gd-102",
+          "gd-005",
+          "gd-101",
+          "gd-101"
+        ],
+        "ms": 577.0,
+        "top_rerank": null,
+        "refused": null
+      },
+      {
+        "id": "R09",
+        "category": "refusal",
+        "question": "怎么申请公司的年假？",
+        "docs_top5": [
+          "gd-119",
+          "gd-114",
+          "gd-121",
+          "gd-114",
+          "gd-101"
+        ],
+        "ms": 735.8,
+        "top_rerank": null,
+        "refused": null
+      },
+      {
+        "id": "R10",
+        "category": "refusal",
+        "question": "世界最高的山是哪座？",
+        "docs_top5": [
+          "gd-105",
+          "gd-104",
+          "gd-109",
+          "gd-107",
+          "vd-004"
+        ],
+        "ms": 651.2,
+        "top_rerank": null,
+        "refused": null
+      }
+    ],
+    "Hybrid(RRF)": [
+      {
+        "id": "P01",
+        "category": "gcable_product",
+        "question": "U点家庭服务器是什么？它有哪些功能？",
+        "docs_top5": [
+          "gd-002",
+          "gd-001",
+          "gd-001",
+          "gd-123",
+          "gd-123"
+        ],
+        "ms": 527.7,
+        "top_rerank": null,
+        "rank": 1,
+        "hit1": true,
+        "hit3": true,
+        "hit5": true,
+        "mrr": 1.0,
+        "kw_cov": 1.0,
+        "would_refuse": null
+      },
+      {
+        "id": "P02",
+        "category": "gcable_product",
+        "question": "U点家庭服务器有哪些扩展接口？",
+        "docs_top5": [
+          "gd-002",
+          "gd-001",
+          "gd-123",
+          "gd-001",
+          "gd-008"
+        ],
+        "ms": 529.3,
+        "top_rerank": null,
+        "rank": 1,
+        "hit1": true,
+        "hit3": true,
+        "hit5": true,
+        "mrr": 1.0,
+        "kw_cov": 1.0,
+        "would_refuse": null
+      },
+      {
+        "id": "P03",
+        "category": "gcable_product",
+        "question": "数字家庭的“一网四智”指哪几个方面？",
+        "docs_top5": [
+          "gd-001",
+          "gd-123",
+          "gd-106",
+          "gd-002",
+          "gd-103"
+        ],
+        "ms": 509.9,
+        "top_rerank": null,
+        "rank": 1,
+        "hit1": true,
+        "hit3": true,
+        "hit5": true,
+        "mrr": 1.0,
+        "kw_cov": 1.0,
+        "would_refuse": null
+      },
+      {
+        "id": "P04",
+        "category": "gcable_product",
+        "question": "U点管家APP是做什么的？",
+        "docs_top5": [
+          "gd-001",
+          "gd-002",
+          "gd-123",
+          "gd-115",
+          "gd-001"
+        ],
+        "ms": 621.0,
+        "top_rerank": null,
+        "rank": 1,
+        "hit1": true,
+        "hit3": true,
+        "hit5": true,
+        "mrr": 1.0,
+        "kw_cov": 1.0,
+        "would_refuse": null
+      },
+      {
+        "id": "P05",
+        "category": "gcable_product",
+        "question": "智慧看家有哪些功能？",
+        "docs_top5": [
+          "gd-001",
+          "gd-001",
+          "gd-109",
+          "gd-123",
+          "gd-108"
+        ],
+        "ms": 599.5,
+        "top_rerank": null,
+        "rank": 1,
+        "hit1": true,
+        "hit3": true,
+        "hit5": true,
+        "mrr": 1.0,
+        "kw_cov": 1.0,
+        "would_refuse": null
+      },
+      {
+        "id": "P06",
+        "category": "gcable_product",
+        "question": "智能组网能实现什么效果？",
+        "docs_top5": [
+          "gd-001",
+          "gd-107",
+          "gd-120",
+          "gd-106",
+          "gd-109"
+        ],
+        "ms": 557.9,
+        "top_rerank": null,
+        "rank": 1,
+        "hit1": true,
+        "hit3": true,
+        "hit5": true,
+        "mrr": 1.0,
+        "kw_cov": 1.0,
+        "would_refuse": null
+      },
+      {
+        "id": "P07",
+        "category": "gcable_product",
+        "question": "广东广电的高清直播有多少套频道？",
+        "docs_top5": [
+          "gd-005",
+          "gd-101",
+          "gd-112",
+          "gd-102",
+          "gd-101"
+        ],
+        "ms": 551.1,
+        "top_rerank": null,
+        "rank": 1,
+        "hit1": true,
+        "hit3": true,
+        "hit5": true,
+        "mrr": 1.0,
+        "kw_cov": 1.0,
+        "would_refuse": null
+      },
+      {
+        "id": "P08",
+        "category": "gcable_product",
+        "question": "广电特色宽带有怎样的提速政策？",
+        "docs_top5": [
+          "gd-004",
+          "gd-106",
+          "gd-114",
+          "gd-114",
+          "gd-106"
+        ],
+        "ms": 527.5,
+        "top_rerank": null,
+        "rank": 1,
+        "hit1": true,
+        "hit3": true,
+        "hit5": true,
+        "mrr": 1.0,
+        "kw_cov": 1.0,
+        "would_refuse": null
+      },
+      {
+        "id": "P09",
+        "category": "gcable_product",
+        "question": "谷豆系列是什么？看电影怎么收费？",
+        "docs_top5": [
+          "gd-008",
+          "gd-101",
+          "gd-124",
+          "gd-008",
+          "vd-001"
+        ],
+        "ms": 536.7,
+        "top_rerank": null,
+        "rank": 6,
+        "hit1": false,
+        "hit3": false,
+        "hit5": false,
+        "mrr": 0.16666666666666666,
+        "kw_cov": 0.5,
+        "would_refuse": null
+      },
+      {
+        "id": "P10",
+        "category": "gcable_product",
+        "question": "谷豆TV APP有哪些功能？",
+        "docs_top5": [
+          "gd-008",
+          "gd-008",
+          "vd-005",
+          "vd-005",
+          "vd-005"
+        ],
+        "ms": 653.8,
+        "top_rerank": null,
+        "rank": 1,
+        "hit1": true,
+        "hit3": true,
+        "hit5": true,
+        "mrr": 1.0,
+        "kw_cov": 1.0,
+        "would_refuse": null
+      },
+      {
+        "id": "P11",
+        "category": "gcable_product",
+        "question": "一个广电用户最多可以关联几部手机使用谷豆TV？",
+        "docs_top5": [
+          "gd-008",
+          "gd-008",
+          "gd-101",
+          "gd-106",
+          "gd-106"
+        ],
+        "ms": 552.2,
+        "top_rerank": null,
+        "rank": 1,
+        "hit1": true,
+        "hit3": true,
+        "hit5": true,
+        "mrr": 1.0,
+        "kw_cov": 1.0,
+        "would_refuse": null
+      },
+      {
+        "id": "V01",
+        "category": "vendor_product",
+        "question": "Tapo C225 支持哪些AI检测？",
+        "docs_top5": [
+          "vd-004",
+          "vd-004",
+          "gd-107",
+          "vd-004",
+          "vd-004"
+        ],
+        "ms": 506.3,
+        "top_rerank": null,
+        "rank": 1,
+        "hit1": true,
+        "hit3": true,
+        "hit5": true,
+        "mrr": 1.0,
+        "kw_cov": 0.0,
+        "would_refuse": null
+      },
+      {
+        "id": "V02",
+        "category": "vendor_product",
+        "question": "Tapo C225 的画质分辨率是多少？",
+        "docs_top5": [
+          "vd-001",
+          "vd-004",
+          "vd-001",
+          "vd-004",
+          "vd-005"
+        ],
+        "ms": 611.4,
+        "top_rerank": null,
+        "rank": 2,
+        "hit1": false,
+        "hit3": true,
+        "hit5": true,
+        "mrr": 0.5,
+        "kw_cov": 0.0,
+        "would_refuse": null
+      },
+      {
+        "id": "V03",
+        "category": "vendor_product",
+        "question": "Tapo C225 支持什么 Wi-Fi 标准和频段？",
+        "docs_top5": [
+          "vd-004",
+          "vd-005",
+          "vd-004",
+          "vd-001",
+          "vd-005"
+        ],
+        "ms": 542.2,
+        "top_rerank": null,
+        "rank": 1,
+        "hit1": true,
+        "hit3": true,
+        "hit5": true,
+        "mrr": 1.0,
+        "kw_cov": 1.0,
+        "would_refuse": null
+      },
+      {
+        "id": "V04",
+        "category": "vendor_product",
+        "question": "Tapo C225 的典型功耗是多少？",
+        "docs_top5": [
+          "vd-004",
+          "vd-004",
+          "vd-005",
+          "vd-005",
+          "vd-001"
+        ],
+        "ms": 630.0,
+        "top_rerank": null,
+        "rank": 1,
+        "hit1": true,
+        "hit3": true,
+        "hit5": true,
+        "mrr": 1.0,
+        "kw_cov": 0.0,
+        "would_refuse": null
+      },
+      {
+        "id": "V05",
+        "category": "vendor_product",
+        "question": "Tapo S505D 是什么类型的设备？",
+        "docs_top5": [
+          "vd-005",
+          "vd-005",
+          "vd-001",
+          "vd-005",
+          "vd-005"
+        ],
+        "ms": 586.5,
+        "top_rerank": null,
+        "rank": 1,
+        "hit1": true,
+        "hit3": true,
+        "hit5": true,
+        "mrr": 1.0,
+        "kw_cov": 1.0,
+        "would_refuse": null
+      },
+      {
+        "id": "V06",
+        "category": "vendor_product",
+        "question": "Tapo S505D 安装需要满足什么条件？",
+        "docs_top5": [
+          "vd-005",
+          "vd-004",
+          "vd-005",
+          "gd-004",
+          "vd-004"
+        ],
+        "ms": 534.8,
+        "top_rerank": null,
+        "rank": 1,
+        "hit1": true,
+        "hit3": true,
+        "hit5": true,
+        "mrr": 1.0,
+        "kw_cov": 0.0,
+        "would_refuse": null
+      },
+      {
+        "id": "V07",
+        "category": "vendor_product",
+        "question": "Tapo S505D 支持 Matter 吗？设置时还能用什么连接？",
+        "docs_top5": [
+          "vd-005",
+          "vd-001",
+          "vd-005",
+          "vd-005",
+          "vd-005"
+        ],
+        "ms": 628.4,
+        "top_rerank": null,
+        "rank": 1,
+        "hit1": true,
+        "hit3": true,
+        "hit5": true,
+        "mrr": 1.0,
+        "kw_cov": 0.5,
+        "would_refuse": null
+      },
+      {
+        "id": "V08",
+        "category": "vendor_product",
+        "question": "Tapo 室内摄影机使用手册适用哪些型号？",
+        "docs_top5": [
+          "vd-001",
+          "vd-001",
+          "vd-001",
+          "vd-001",
+          "vd-001"
+        ],
+        "ms": 536.4,
+        "top_rerank": null,
+        "rank": 1,
+        "hit1": true,
+        "hit3": true,
+        "hit5": true,
+        "mrr": 1.0,
+        "kw_cov": 1.0,
+        "would_refuse": null
+      },
+      {
+        "id": "C01",
+        "category": "pricing",
+        "question": "U点组网 WIFI5 路由器标准资费是多少？",
+        "docs_top5": [
+          "gd-123",
+          "gd-122",
+          "gd-122",
+          "gd-001",
+          "gd-002"
+        ],
+        "ms": 563.2,
+        "top_rerank": null,
+        "rank": 1,
+        "hit1": true,
+        "hit3": true,
+        "hit5": true,
+        "mrr": 1.0,
+        "kw_cov": 1.0,
+        "would_refuse": null
+      },
+      {
+        "id": "C02",
+        "category": "pricing",
+        "question": "U点组网 WIFI6 路由器标准资费是多少？",
+        "docs_top5": [
+          "gd-123",
+          "gd-122",
+          "gd-122",
+          "gd-001",
+          "gd-002"
+        ],
+        "ms": 629.4,
+        "top_rerank": null,
+        "rank": 1,
+        "hit1": true,
+        "hit3": true,
+        "hit5": true,
+        "mrr": 1.0,
+        "kw_cov": 1.0,
+        "would_refuse": null
+      },
+      {
+        "id": "C03",
+        "category": "pricing",
+        "question": "U点安防一体机价格是多少？",
+        "docs_top5": [
+          "gd-123",
+          "gd-123",
+          "gd-002",
+          "gd-122",
+          "gd-122"
+        ],
+        "ms": 572.0,
+        "top_rerank": null,
+        "rank": 1,
+        "hit1": true,
+        "hit3": true,
+        "hit5": true,
+        "mrr": 1.0,
+        "kw_cov": 1.0,
+        "would_refuse": null
+      },
+      {
+        "id": "C04",
+        "category": "pricing",
+        "question": "光口或网口的 U点家庭服务器标准资费是多少？",
+        "docs_top5": [
+          "gd-123",
+          "gd-122",
+          "gd-002",
+          "gd-122",
+          "gd-001"
+        ],
+        "ms": 533.1,
+        "top_rerank": null,
+        "rank": 2,
+        "hit1": false,
+        "hit3": true,
+        "hit5": true,
+        "mrr": 0.5,
+        "kw_cov": 1.0,
+        "would_refuse": null
+      },
+      {
+        "id": "C05",
+        "category": "pricing",
+        "question": "4K IP盒子（插入式微型机顶盒）标准资费是多少？",
+        "docs_top5": [
+          "gd-122",
+          "gd-122",
+          "gd-124",
+          "gd-123",
+          "gd-109"
+        ],
+        "ms": 541.6,
+        "top_rerank": null,
+        "rank": 1,
+        "hit1": true,
+        "hit3": true,
+        "hit5": true,
+        "mrr": 1.0,
+        "kw_cov": 1.0,
+        "would_refuse": null
+      },
+      {
+        "id": "C06",
+        "category": "pricing",
+        "question": "高清单向机顶盒标准资费是多少？",
+        "docs_top5": [
+          "gd-122",
+          "gd-122",
+          "gd-124",
+          "gd-123",
+          "gd-123"
+        ],
+        "ms": 624.9,
+        "top_rerank": null,
+        "rank": 1,
+        "hit1": true,
+        "hit3": true,
+        "hit5": true,
+        "mrr": 1.0,
+        "kw_cov": 1.0,
+        "would_refuse": null
+      },
+      {
+        "id": "C07",
+        "category": "pricing",
+        "question": "第二台 U点服务费怎么收？",
+        "docs_top5": [
+          "gd-123",
+          "gd-122",
+          "gd-002",
+          "gd-001",
+          "gd-123"
+        ],
+        "ms": 591.8,
+        "top_rerank": null,
+        "rank": 1,
+        "hit1": true,
+        "hit3": true,
+        "hit5": true,
+        "mrr": 1.0,
+        "kw_cov": 1.0,
+        "would_refuse": null
+      },
+      {
+        "id": "C08",
+        "category": "pricing",
+        "question": "全屋WIFI服务费是多少？",
+        "docs_top5": [
+          "gd-123",
+          "gd-122",
+          "gd-123",
+          "gd-001",
+          "gd-102"
+        ],
+        "ms": 548.1,
+        "top_rerank": null,
+        "rank": 1,
+        "hit1": true,
+        "hit3": true,
+        "hit5": true,
+        "mrr": 1.0,
+        "kw_cov": 1.0,
+        "would_refuse": null
+      },
+      {
+        "id": "C09",
+        "category": "pricing",
+        "question": "U点安防云回看7天全天服务多少钱？",
+        "docs_top5": [
+          "gd-123",
+          "gd-123",
+          "gd-123",
+          "gd-122",
+          "gd-001"
+        ],
+        "ms": 508.1,
+        "top_rerank": null,
+        "rank": 1,
+        "hit1": true,
+        "hit3": true,
+        "hit5": true,
+        "mrr": 1.0,
+        "kw_cov": 1.0,
+        "would_refuse": null
+      },
+      {
+        "id": "C10",
+        "category": "pricing",
+        "question": "爱奇艺多屏连续包月多少钱？",
+        "docs_top5": [
+          "gd-124",
+          "gd-124",
+          "gd-123",
+          "gd-101",
+          "gd-006"
+        ],
+        "ms": 516.7,
+        "top_rerank": null,
+        "rank": 1,
+        "hit1": true,
+        "hit3": true,
+        "hit5": true,
+        "mrr": 1.0,
+        "kw_cov": 1.0,
+        "would_refuse": null
+      },
+      {
+        "id": "U01",
+        "category": "usage",
+        "question": "Tapo 摄像头怎么重置？",
+        "docs_top5": [
+          "vd-001",
+          "vd-001",
+          "vd-001",
+          "vd-001",
+          "vd-001"
+        ],
+        "ms": 492.8,
+        "top_rerank": null,
+        "rank": 1,
+        "hit1": true,
+        "hit3": true,
+        "hit5": true,
+        "mrr": 1.0,
+        "kw_cov": 1.0,
+        "would_refuse": null
+      },
+      {
+        "id": "U02",
+        "category": "usage",
+        "question": "Tapo 摄像头插入 microSD 卡后可以做什么？",
+        "docs_top5": [
+          "vd-001",
+          "vd-001",
+          "vd-001",
+          "vd-001",
+          "vd-001"
+        ],
+        "ms": 691.6,
+        "top_rerank": null,
+        "rank": 1,
+        "hit1": true,
+        "hit3": true,
+        "hit5": true,
+        "mrr": 1.0,
+        "kw_cov": 1.0,
+        "would_refuse": null
+      },
+      {
+        "id": "U03",
+        "category": "usage",
+        "question": "Tapo 摄像头的隐私模式有什么用？",
+        "docs_top5": [
+          "vd-001",
+          "vd-001",
+          "vd-001",
+          "vd-001",
+          "gd-109"
+        ],
+        "ms": 632.7,
+        "top_rerank": null,
+        "rank": 1,
+        "hit1": true,
+        "hit3": true,
+        "hit5": true,
+        "mrr": 1.0,
+        "kw_cov": 1.0,
+        "would_refuse": null
+      },
+      {
+        "id": "U04",
+        "category": "usage",
+        "question": "Tapo 摄像头怎么设置移动侦测和侦测区域？",
+        "docs_top5": [
+          "gd-123",
+          "vd-001",
+          "vd-001",
+          "vd-001",
+          "vd-001"
+        ],
+        "ms": 501.6,
+        "top_rerank": null,
+        "rank": 2,
+        "hit1": false,
+        "hit3": true,
+        "hit5": true,
+        "mrr": 0.5,
+        "kw_cov": 1.0,
+        "would_refuse": null
+      },
+      {
+        "id": "U05",
+        "category": "usage",
+        "question": "Tapo 摄像头怎么开启 24 小时录制？",
+        "docs_top5": [
+          "vd-001",
+          "gd-123",
+          "vd-001",
+          "gd-101",
+          "vd-001"
+        ],
+        "ms": 475.8,
+        "top_rerank": null,
+        "rank": 1,
+        "hit1": true,
+        "hit3": true,
+        "hit5": true,
+        "mrr": 1.0,
+        "kw_cov": 1.0,
+        "would_refuse": null
+      },
+      {
+        "id": "U06",
+        "category": "usage",
+        "question": "Tapo 摄像头壁挂安装要注意什么？",
+        "docs_top5": [
+          "vd-001",
+          "vd-001",
+          "vd-001",
+          "vd-001",
+          "vd-001"
+        ],
+        "ms": 561.2,
+        "top_rerank": null,
+        "rank": 1,
+        "hit1": true,
+        "hit3": true,
+        "hit5": true,
+        "mrr": 1.0,
+        "kw_cov": 1.0,
+        "would_refuse": null
+      },
+      {
+        "id": "N01",
+        "category": "news",
+        "question": "广东广电网络的有线电视和宽带客服热线是多少？",
+        "docs_top5": [
+          "gd-101",
+          "gd-102",
+          "gd-117",
+          "gd-117",
+          "gd-006"
+        ],
+        "ms": 605.1,
+        "top_rerank": null,
+        "rank": 1,
+        "hit1": true,
+        "hit3": true,
+        "hit5": true,
+        "mrr": 1.0,
+        "kw_cov": 1.0,
+        "would_refuse": null
+      },
+      {
+        "id": "N02",
+        "category": "news",
+        "question": "广东广电的 AI 管家“粤悦”支持多少种方言？",
+        "docs_top5": [
+          "gd-101",
+          "gd-108",
+          "gd-108",
+          "gd-001",
+          "gd-109"
+        ],
+        "ms": 565.1,
+        "top_rerank": null,
+        "rank": 1,
+        "hit1": true,
+        "hit3": true,
+        "hit5": true,
+        "mrr": 1.0,
+        "kw_cov": 1.0,
+        "would_refuse": null
+      },
+      {
+        "id": "N03",
+        "category": "news",
+        "question": "广东广电网络自研的 AI 能力平台是什么系列？",
+        "docs_top5": [
+          "gd-107",
+          "gd-106",
+          "gd-109",
+          "gd-107",
+          "gd-107"
+        ],
+        "ms": 589.4,
+        "top_rerank": null,
+        "rank": 1,
+        "hit1": true,
+        "hit3": true,
+        "hit5": true,
+        "mrr": 1.0,
+        "kw_cov": 1.0,
+        "would_refuse": null
+      },
+      {
+        "id": "N04",
+        "category": "news",
+        "question": "广东广电网络的 AI 专员体系分为哪两类？",
+        "docs_top5": [
+          "gd-106",
+          "gd-106",
+          "gd-106",
+          "gd-109",
+          "gd-103"
+        ],
+        "ms": 627.2,
+        "top_rerank": null,
+        "rank": 1,
+        "hit1": true,
+        "hit3": true,
+        "hit5": true,
+        "mrr": 1.0,
+        "kw_cov": 1.0,
+        "would_refuse": null
+      },
+      {
+        "id": "N05",
+        "category": "news",
+        "question": "广东广电的“平安通”是什么服务？",
+        "docs_top5": [
+          "gd-118",
+          "gd-118",
+          "gd-118",
+          "gd-121",
+          "gd-121"
+        ],
+        "ms": 487.1,
+        "top_rerank": null,
+        "rank": 1,
+        "hit1": true,
+        "hit3": true,
+        "hit5": true,
+        "mrr": 1.0,
+        "kw_cov": 1.0,
+        "would_refuse": null
+      },
+      {
+        "id": "R01",
+        "category": "refusal",
+        "question": "今天北京天气怎么样？",
+        "docs_top5": [
+          "gd-121",
+          "gd-101",
+          "gd-115",
+          "gd-101",
+          "gd-114"
+        ],
+        "ms": 667.5,
+        "top_rerank": null,
+        "refused": null
+      },
+      {
+        "id": "R02",
+        "category": "refusal",
+        "question": "广东广电的股票代码是多少？",
+        "docs_top5": [
+          "gd-102",
+          "gd-102",
+          "gd-117",
+          "gd-107",
+          "gd-101"
+        ],
+        "ms": 556.1,
+        "top_rerank": null,
+        "refused": null
+      },
+      {
+        "id": "R03",
+        "category": "refusal",
+        "question": "苹果 iPhone 16 的电池容量是多少？",
+        "docs_top5": [
+          "gd-004",
+          "vd-001",
+          "gd-107",
+          "gd-114",
+          "gd-114"
+        ],
+        "ms": 559.2,
+        "top_rerank": null,
+        "refused": null
+      },
+      {
+        "id": "R04",
+        "category": "refusal",
+        "question": "红烧肉怎么做？",
+        "docs_top5": [
+          "gd-115",
+          "gd-104",
+          "gd-104",
+          "gd-105",
+          "gd-105"
+        ],
+        "ms": 535.8,
+        "top_rerank": null,
+        "refused": null
+      },
+      {
+        "id": "R05",
+        "category": "refusal",
+        "question": "2026年世界杯冠军是谁？",
+        "docs_top5": [
+          "gd-107",
+          "gd-109",
+          "gd-114",
+          "gd-107",
+          "gd-109"
+        ],
+        "ms": 528.4,
+        "top_rerank": null,
+        "refused": null
+      },
+      {
+        "id": "R06",
+        "category": "refusal",
+        "question": "汽车机油多久换一次？",
+        "docs_top5": [
+          "gd-102",
+          "gd-120",
+          "gd-106",
+          "gd-103",
+          "gd-101"
+        ],
+        "ms": 562.4,
+        "top_rerank": null,
+        "refused": null
+      },
+      {
+        "id": "R07",
+        "category": "refusal",
+        "question": "Python 的 GIL 是什么？",
+        "docs_top5": [
+          "gd-107",
+          "gd-107",
+          "gd-106",
+          "gd-109",
+          "gd-108"
+        ],
+        "ms": 592.1,
+        "top_rerank": null,
+        "refused": null
+      },
+      {
+        "id": "R08",
+        "category": "refusal",
+        "question": "广东广电有卖净水器吗？滤芯多久换一次？",
+        "docs_top5": [
+          "gd-101",
+          "gd-106",
+          "gd-101",
+          "gd-117",
+          "gd-117"
+        ],
+        "ms": 581.7,
+        "top_rerank": null,
+        "refused": null
+      },
+      {
+        "id": "R09",
+        "category": "refusal",
+        "question": "怎么申请公司的年假？",
+        "docs_top5": [
+          "gd-114",
+          "gd-114",
+          "gd-115",
+          "gd-115",
+          "gd-103"
+        ],
+        "ms": 508.4,
+        "top_rerank": null,
+        "refused": null
+      },
+      {
+        "id": "R10",
+        "category": "refusal",
+        "question": "世界最高的山是哪座？",
+        "docs_top5": [
+          "gd-107",
+          "gd-109",
+          "gd-107",
+          "gd-106",
+          "gd-004"
+        ],
+        "ms": 593.3,
+        "top_rerank": null,
+        "refused": null
+      }
+    ],
+    "Hybrid+Rerank": [
+      {
+        "id": "P01",
+        "category": "gcable_product",
+        "question": "U点家庭服务器是什么？它有哪些功能？",
+        "docs_top5": [
+          "gd-001",
+          "gd-002",
+          "gd-123",
+          "gd-122",
+          "gd-008"
+        ],
+        "ms": 11129.3,
+        "top_rerank": 8.094110488891602,
+        "rank": 1,
+        "hit1": true,
+        "hit3": true,
+        "hit5": true,
+        "mrr": 1.0,
+        "kw_cov": 1.0,
+        "would_refuse": false
+      },
+      {
+        "id": "P02",
+        "category": "gcable_product",
+        "question": "U点家庭服务器有哪些扩展接口？",
+        "docs_top5": [
+          "gd-002",
+          "gd-001",
+          "gd-008",
+          "gd-122",
+          "gd-001"
+        ],
+        "ms": 11071.5,
+        "top_rerank": 4.83853006362915,
+        "rank": 1,
+        "hit1": true,
+        "hit3": true,
+        "hit5": true,
+        "mrr": 1.0,
+        "kw_cov": 1.0,
+        "would_refuse": false
+      },
+      {
+        "id": "P03",
+        "category": "gcable_product",
+        "question": "数字家庭的“一网四智”指哪几个方面？",
+        "docs_top5": [
+          "gd-001",
+          "gd-123",
+          "gd-106",
+          "gd-105",
+          "gd-108"
+        ],
+        "ms": 11312.3,
+        "top_rerank": 3.1363611221313477,
+        "rank": 1,
+        "hit1": true,
+        "hit3": true,
+        "hit5": true,
+        "mrr": 1.0,
+        "kw_cov": 1.0,
+        "would_refuse": false
+      },
+      {
+        "id": "P04",
+        "category": "gcable_product",
+        "question": "U点管家APP是做什么的？",
+        "docs_top5": [
+          "gd-001",
+          "gd-001",
+          "gd-002",
+          "gd-123",
+          "gd-123"
+        ],
+        "ms": 11390.1,
+        "top_rerank": 4.785696983337402,
+        "rank": 1,
+        "hit1": true,
+        "hit3": true,
+        "hit5": true,
+        "mrr": 1.0,
+        "kw_cov": 1.0,
+        "would_refuse": false
+      },
+      {
+        "id": "P05",
+        "category": "gcable_product",
+        "question": "智慧看家有哪些功能？",
+        "docs_top5": [
+          "gd-001",
+          "gd-001",
+          "gd-108",
+          "gd-109",
+          "gd-108"
+        ],
+        "ms": 10462.0,
+        "top_rerank": 3.8153927326202393,
+        "rank": 1,
+        "hit1": true,
+        "hit3": true,
+        "hit5": true,
+        "mrr": 1.0,
+        "kw_cov": 1.0,
+        "would_refuse": false
+      },
+      {
+        "id": "P06",
+        "category": "gcable_product",
+        "question": "智能组网能实现什么效果？",
+        "docs_top5": [
+          "gd-001",
+          "gd-004",
+          "gd-120",
+          "gd-001",
+          "gd-120"
+        ],
+        "ms": 10924.0,
+        "top_rerank": 2.332476854324341,
+        "rank": 1,
+        "hit1": true,
+        "hit3": true,
+        "hit5": true,
+        "mrr": 1.0,
+        "kw_cov": 1.0,
+        "would_refuse": false
+      },
+      {
+        "id": "P07",
+        "category": "gcable_product",
+        "question": "广东广电的高清直播有多少套频道？",
+        "docs_top5": [
+          "gd-005",
+          "gd-112",
+          "gd-006",
+          "gd-101",
+          "gd-109"
+        ],
+        "ms": 11129.1,
+        "top_rerank": 6.623841762542725,
+        "rank": 1,
+        "hit1": true,
+        "hit3": true,
+        "hit5": true,
+        "mrr": 1.0,
+        "kw_cov": 1.0,
+        "would_refuse": false
+      },
+      {
+        "id": "P08",
+        "category": "gcable_product",
+        "question": "广电特色宽带有怎样的提速政策？",
+        "docs_top5": [
+          "gd-004",
+          "gd-114",
+          "gd-114",
+          "gd-119",
+          "gd-102"
+        ],
+        "ms": 11888.8,
+        "top_rerank": 0.2824249863624573,
+        "rank": 1,
+        "hit1": true,
+        "hit3": true,
+        "hit5": true,
+        "mrr": 1.0,
+        "kw_cov": 1.0,
+        "would_refuse": false
+      },
+      {
+        "id": "P09",
+        "category": "gcable_product",
+        "question": "谷豆系列是什么？看电影怎么收费？",
+        "docs_top5": [
+          "gd-124",
+          "gd-008",
+          "gd-124",
+          "gd-101",
+          "gd-006"
+        ],
+        "ms": 12317.6,
+        "top_rerank": 2.905198574066162,
+        "rank": 5,
+        "hit1": false,
+        "hit3": false,
+        "hit5": true,
+        "mrr": 0.2,
+        "kw_cov": 1.0,
+        "would_refuse": false
+      },
+      {
+        "id": "P10",
+        "category": "gcable_product",
+        "question": "谷豆TV APP有哪些功能？",
+        "docs_top5": [
+          "gd-008",
+          "gd-008",
+          "gd-101",
+          "vd-005",
+          "gd-124"
+        ],
+        "ms": 10970.6,
+        "top_rerank": 7.37844705581665,
+        "rank": 1,
+        "hit1": true,
+        "hit3": true,
+        "hit5": true,
+        "mrr": 1.0,
+        "kw_cov": 1.0,
+        "would_refuse": false
+      },
+      {
+        "id": "P11",
+        "category": "gcable_product",
+        "question": "一个广电用户最多可以关联几部手机使用谷豆TV？",
+        "docs_top5": [
+          "gd-008",
+          "gd-008",
+          "gd-101",
+          "gd-124",
+          "gd-119"
+        ],
+        "ms": 12770.6,
+        "top_rerank": 6.7058424949646,
+        "rank": 1,
+        "hit1": true,
+        "hit3": true,
+        "hit5": true,
+        "mrr": 1.0,
+        "kw_cov": 1.0,
+        "would_refuse": false
+      },
+      {
+        "id": "V01",
+        "category": "vendor_product",
+        "question": "Tapo C225 支持哪些AI检测？",
+        "docs_top5": [
+          "vd-004",
+          "vd-004",
+          "gd-108",
+          "gd-107",
+          "gd-108"
+        ],
+        "ms": 10776.1,
+        "top_rerank": 5.578197956085205,
+        "rank": 1,
+        "hit1": true,
+        "hit3": true,
+        "hit5": true,
+        "mrr": 1.0,
+        "kw_cov": 0.0,
+        "would_refuse": false
+      },
+      {
+        "id": "V02",
+        "category": "vendor_product",
+        "question": "Tapo C225 的画质分辨率是多少？",
+        "docs_top5": [
+          "vd-004",
+          "vd-004",
+          "vd-004",
+          "vd-004",
+          "vd-005"
+        ],
+        "ms": 6905.3,
+        "top_rerank": -2.4662485122680664,
+        "rank": 1,
+        "hit1": true,
+        "hit3": true,
+        "hit5": true,
+        "mrr": 1.0,
+        "kw_cov": 0.5,
+        "would_refuse": true
+      },
+      {
+        "id": "V03",
+        "category": "vendor_product",
+        "question": "Tapo C225 支持什么 Wi-Fi 标准和频段？",
+        "docs_top5": [
+          "vd-004",
+          "vd-004",
+          "vd-005",
+          "vd-001",
+          "gd-123"
+        ],
+        "ms": 8777.0,
+        "top_rerank": 2.6303536891937256,
+        "rank": 1,
+        "hit1": true,
+        "hit3": true,
+        "hit5": true,
+        "mrr": 1.0,
+        "kw_cov": 0.5,
+        "would_refuse": false
+      },
+      {
+        "id": "V04",
+        "category": "vendor_product",
+        "question": "Tapo C225 的典型功耗是多少？",
+        "docs_top5": [
+          "vd-005",
+          "vd-004",
+          "vd-004",
+          "vd-004",
+          "vd-004"
+        ],
+        "ms": 10744.1,
+        "top_rerank": -1.4970149993896484,
+        "rank": 2,
+        "hit1": false,
+        "hit3": true,
+        "hit5": true,
+        "mrr": 0.5,
+        "kw_cov": 1.0,
+        "would_refuse": true
+      },
+      {
+        "id": "V05",
+        "category": "vendor_product",
+        "question": "Tapo S505D 是什么类型的设备？",
+        "docs_top5": [
+          "vd-005",
+          "vd-005",
+          "vd-001",
+          "vd-005",
+          "vd-004"
+        ],
+        "ms": 10463.9,
+        "top_rerank": 2.77671217918396,
+        "rank": 1,
+        "hit1": true,
+        "hit3": true,
+        "hit5": true,
+        "mrr": 1.0,
+        "kw_cov": 1.0,
+        "would_refuse": false
+      },
+      {
+        "id": "V06",
+        "category": "vendor_product",
+        "question": "Tapo S505D 安装需要满足什么条件？",
+        "docs_top5": [
+          "vd-005",
+          "vd-005",
+          "gd-122",
+          "vd-005",
+          "vd-005"
+        ],
+        "ms": 9575.4,
+        "top_rerank": 1.160122275352478,
+        "rank": 1,
+        "hit1": true,
+        "hit3": true,
+        "hit5": true,
+        "mrr": 1.0,
+        "kw_cov": 0.6666666666666666,
+        "would_refuse": false
+      },
+      {
+        "id": "V07",
+        "category": "vendor_product",
+        "question": "Tapo S505D 支持 Matter 吗？设置时还能用什么连接？",
+        "docs_top5": [
+          "vd-001",
+          "vd-005",
+          "vd-005",
+          "vd-005",
+          "vd-005"
+        ],
+        "ms": 8725.2,
+        "top_rerank": -0.017968572676181793,
+        "rank": 2,
+        "hit1": false,
+        "hit3": true,
+        "hit5": true,
+        "mrr": 0.5,
+        "kw_cov": 1.0,
+        "would_refuse": true
+      },
+      {
+        "id": "V08",
+        "category": "vendor_product",
+        "question": "Tapo 室内摄影机使用手册适用哪些型号？",
+        "docs_top5": [
+          "vd-001",
+          "vd-001",
+          "vd-001",
+          "vd-001",
+          "vd-001"
+        ],
+        "ms": 9677.5,
+        "top_rerank": 9.314306259155273,
+        "rank": 1,
+        "hit1": true,
+        "hit3": true,
+        "hit5": true,
+        "mrr": 1.0,
+        "kw_cov": 1.0,
+        "would_refuse": false
+      },
+      {
+        "id": "C01",
+        "category": "pricing",
+        "question": "U点组网 WIFI5 路由器标准资费是多少？",
+        "docs_top5": [
+          "gd-123",
+          "gd-122",
+          "gd-123",
+          "gd-122",
+          "gd-123"
+        ],
+        "ms": 15145.9,
+        "top_rerank": 6.862031936645508,
+        "rank": 1,
+        "hit1": true,
+        "hit3": true,
+        "hit5": true,
+        "mrr": 1.0,
+        "kw_cov": 1.0,
+        "would_refuse": false
+      },
+      {
+        "id": "C02",
+        "category": "pricing",
+        "question": "U点组网 WIFI6 路由器标准资费是多少？",
+        "docs_top5": [
+          "gd-123",
+          "gd-122",
+          "gd-123",
+          "gd-122",
+          "gd-123"
+        ],
+        "ms": 14623.0,
+        "top_rerank": 6.787066459655762,
+        "rank": 1,
+        "hit1": true,
+        "hit3": true,
+        "hit5": true,
+        "mrr": 1.0,
+        "kw_cov": 1.0,
+        "would_refuse": false
+      },
+      {
+        "id": "C03",
+        "category": "pricing",
+        "question": "U点安防一体机价格是多少？",
+        "docs_top5": [
+          "gd-123",
+          "gd-123",
+          "gd-123",
+          "gd-122",
+          "gd-122"
+        ],
+        "ms": 14842.8,
+        "top_rerank": 6.192549705505371,
+        "rank": 1,
+        "hit1": true,
+        "hit3": true,
+        "hit5": true,
+        "mrr": 1.0,
+        "kw_cov": 1.0,
+        "would_refuse": false
+      },
+      {
+        "id": "C04",
+        "category": "pricing",
+        "question": "光口或网口的 U点家庭服务器标准资费是多少？",
+        "docs_top5": [
+          "gd-122",
+          "gd-123",
+          "gd-123",
+          "gd-122",
+          "gd-123"
+        ],
+        "ms": 16348.2,
+        "top_rerank": 4.333436965942383,
+        "rank": 1,
+        "hit1": true,
+        "hit3": true,
+        "hit5": true,
+        "mrr": 1.0,
+        "kw_cov": 1.0,
+        "would_refuse": false
+      },
+      {
+        "id": "C05",
+        "category": "pricing",
+        "question": "4K IP盒子（插入式微型机顶盒）标准资费是多少？",
+        "docs_top5": [
+          "gd-122",
+          "gd-122",
+          "gd-124",
+          "gd-123",
+          "gd-123"
+        ],
+        "ms": 16555.9,
+        "top_rerank": 5.560808181762695,
+        "rank": 1,
+        "hit1": true,
+        "hit3": true,
+        "hit5": true,
+        "mrr": 1.0,
+        "kw_cov": 1.0,
+        "would_refuse": false
+      },
+      {
+        "id": "C06",
+        "category": "pricing",
+        "question": "高清单向机顶盒标准资费是多少？",
+        "docs_top5": [
+          "gd-122",
+          "gd-122",
+          "gd-124",
+          "gd-123",
+          "gd-123"
+        ],
+        "ms": 18252.6,
+        "top_rerank": 4.9195356369018555,
+        "rank": 1,
+        "hit1": true,
+        "hit3": true,
+        "hit5": true,
+        "mrr": 1.0,
+        "kw_cov": 1.0,
+        "would_refuse": false
+      },
+      {
+        "id": "C07",
+        "category": "pricing",
+        "question": "第二台 U点服务费怎么收？",
+        "docs_top5": [
+          "gd-123",
+          "gd-123",
+          "gd-122",
+          "gd-122",
+          "gd-123"
+        ],
+        "ms": 21034.0,
+        "top_rerank": 3.0589680671691895,
+        "rank": 1,
+        "hit1": true,
+        "hit3": true,
+        "hit5": true,
+        "mrr": 1.0,
+        "kw_cov": 1.0,
+        "would_refuse": false
+      },
+      {
+        "id": "C08",
+        "category": "pricing",
+        "question": "全屋WIFI服务费是多少？",
+        "docs_top5": [
+          "gd-123",
+          "gd-122",
+          "gd-122",
+          "gd-123",
+          "gd-004"
+        ],
+        "ms": 14819.9,
+        "top_rerank": 5.479832172393799,
+        "rank": 1,
+        "hit1": true,
+        "hit3": true,
+        "hit5": true,
+        "mrr": 1.0,
+        "kw_cov": 1.0,
+        "would_refuse": false
+      },
+      {
+        "id": "C09",
+        "category": "pricing",
+        "question": "U点安防云回看7天全天服务多少钱？",
+        "docs_top5": [
+          "gd-123",
+          "gd-123",
+          "gd-123",
+          "gd-124",
+          "gd-122"
+        ],
+        "ms": 11636.7,
+        "top_rerank": 7.3297600746154785,
+        "rank": 1,
+        "hit1": true,
+        "hit3": true,
+        "hit5": true,
+        "mrr": 1.0,
+        "kw_cov": 1.0,
+        "would_refuse": false
+      },
+      {
+        "id": "C10",
+        "category": "pricing",
+        "question": "爱奇艺多屏连续包月多少钱？",
+        "docs_top5": [
+          "gd-124",
+          "gd-124",
+          "gd-006",
+          "gd-123",
+          "gd-109"
+        ],
+        "ms": 14380.7,
+        "top_rerank": 7.629399299621582,
+        "rank": 1,
+        "hit1": true,
+        "hit3": true,
+        "hit5": true,
+        "mrr": 1.0,
+        "kw_cov": 1.0,
+        "would_refuse": false
+      },
+      {
+        "id": "U01",
+        "category": "usage",
+        "question": "Tapo 摄像头怎么重置？",
+        "docs_top5": [
+          "vd-001",
+          "vd-001",
+          "vd-001",
+          "vd-001",
+          "vd-001"
+        ],
+        "ms": 11270.7,
+        "top_rerank": 5.150819778442383,
+        "rank": 1,
+        "hit1": true,
+        "hit3": true,
+        "hit5": true,
+        "mrr": 1.0,
+        "kw_cov": 1.0,
+        "would_refuse": false
+      },
+      {
+        "id": "U02",
+        "category": "usage",
+        "question": "Tapo 摄像头插入 microSD 卡后可以做什么？",
+        "docs_top5": [
+          "vd-001",
+          "vd-001",
+          "vd-001",
+          "vd-001",
+          "vd-001"
+        ],
+        "ms": 8487.9,
+        "top_rerank": 4.048190116882324,
+        "rank": 1,
+        "hit1": true,
+        "hit3": true,
+        "hit5": true,
+        "mrr": 1.0,
+        "kw_cov": 1.0,
+        "would_refuse": false
+      },
+      {
+        "id": "U03",
+        "category": "usage",
+        "question": "Tapo 摄像头的隐私模式有什么用？",
+        "docs_top5": [
+          "vd-001",
+          "vd-001",
+          "vd-005",
+          "vd-001",
+          "vd-001"
+        ],
+        "ms": 13737.3,
+        "top_rerank": 2.6240572929382324,
+        "rank": 1,
+        "hit1": true,
+        "hit3": true,
+        "hit5": true,
+        "mrr": 1.0,
+        "kw_cov": 1.0,
+        "would_refuse": false
+      },
+      {
+        "id": "U04",
+        "category": "usage",
+        "question": "Tapo 摄像头怎么设置移动侦测和侦测区域？",
+        "docs_top5": [
+          "vd-001",
+          "vd-001",
+          "vd-001",
+          "vd-001",
+          "vd-001"
+        ],
+        "ms": 8969.8,
+        "top_rerank": 6.9751129150390625,
+        "rank": 1,
+        "hit1": true,
+        "hit3": true,
+        "hit5": true,
+        "mrr": 1.0,
+        "kw_cov": 1.0,
+        "would_refuse": false
+      },
+      {
+        "id": "U05",
+        "category": "usage",
+        "question": "Tapo 摄像头怎么开启 24 小时录制？",
+        "docs_top5": [
+          "vd-001",
+          "vd-001",
+          "vd-001",
+          "vd-001",
+          "vd-001"
+        ],
+        "ms": 13134.3,
+        "top_rerank": 4.783656120300293,
+        "rank": 1,
+        "hit1": true,
+        "hit3": true,
+        "hit5": true,
+        "mrr": 1.0,
+        "kw_cov": 1.0,
+        "would_refuse": false
+      },
+      {
+        "id": "U06",
+        "category": "usage",
+        "question": "Tapo 摄像头壁挂安装要注意什么？",
+        "docs_top5": [
+          "vd-001",
+          "vd-001",
+          "vd-001",
+          "vd-001",
+          "vd-005"
+        ],
+        "ms": 14498.9,
+        "top_rerank": 1.9061700105667114,
+        "rank": 1,
+        "hit1": true,
+        "hit3": true,
+        "hit5": true,
+        "mrr": 1.0,
+        "kw_cov": 1.0,
+        "would_refuse": false
+      },
+      {
+        "id": "N01",
+        "category": "news",
+        "question": "广东广电网络的有线电视和宽带客服热线是多少？",
+        "docs_top5": [
+          "gd-101",
+          "gd-117",
+          "gd-117",
+          "gd-112",
+          "gd-102"
+        ],
+        "ms": 13063.1,
+        "top_rerank": 6.950234889984131,
+        "rank": 1,
+        "hit1": true,
+        "hit3": true,
+        "hit5": true,
+        "mrr": 1.0,
+        "kw_cov": 1.0,
+        "would_refuse": false
+      },
+      {
+        "id": "N02",
+        "category": "news",
+        "question": "广东广电的 AI 管家“粤悦”支持多少种方言？",
+        "docs_top5": [
+          "gd-101",
+          "gd-108",
+          "gd-108",
+          "gd-105",
+          "gd-109"
+        ],
+        "ms": 15911.7,
+        "top_rerank": 8.6102933883667,
+        "rank": 1,
+        "hit1": true,
+        "hit3": true,
+        "hit5": true,
+        "mrr": 1.0,
+        "kw_cov": 1.0,
+        "would_refuse": false
+      },
+      {
+        "id": "N03",
+        "category": "news",
+        "question": "广东广电网络自研的 AI 能力平台是什么系列？",
+        "docs_top5": [
+          "gd-109",
+          "gd-106",
+          "gd-107",
+          "gd-109",
+          "gd-107"
+        ],
+        "ms": 14277.8,
+        "top_rerank": 6.642434120178223,
+        "rank": 3,
+        "hit1": false,
+        "hit3": true,
+        "hit5": true,
+        "mrr": 0.3333333333333333,
+        "kw_cov": 1.0,
+        "would_refuse": false
+      },
+      {
+        "id": "N04",
+        "category": "news",
+        "question": "广东广电网络的 AI 专员体系分为哪两类？",
+        "docs_top5": [
+          "gd-106",
+          "gd-106",
+          "gd-106",
+          "gd-109",
+          "gd-106"
+        ],
+        "ms": 13878.7,
+        "top_rerank": 6.649304389953613,
+        "rank": 1,
+        "hit1": true,
+        "hit3": true,
+        "hit5": true,
+        "mrr": 1.0,
+        "kw_cov": 1.0,
+        "would_refuse": false
+      },
+      {
+        "id": "N05",
+        "category": "news",
+        "question": "广东广电的“平安通”是什么服务？",
+        "docs_top5": [
+          "gd-118",
+          "gd-121",
+          "gd-121",
+          "gd-118",
+          "gd-121"
+        ],
+        "ms": 11376.2,
+        "top_rerank": 6.139519214630127,
+        "rank": 1,
+        "hit1": true,
+        "hit3": true,
+        "hit5": true,
+        "mrr": 1.0,
+        "kw_cov": 1.0,
+        "would_refuse": false
+      },
+      {
+        "id": "R01",
+        "category": "refusal",
+        "question": "今天北京天气怎么样？",
+        "docs_top5": [
+          "gd-115",
+          "gd-101",
+          "gd-006",
+          "gd-121",
+          "gd-102"
+        ],
+        "ms": 9152.2,
+        "top_rerank": -8.281675338745117,
+        "refused": true
+      },
+      {
+        "id": "R02",
+        "category": "refusal",
+        "question": "广东广电的股票代码是多少？",
+        "docs_top5": [
+          "gd-107",
+          "gd-114",
+          "gd-109",
+          "gd-114",
+          "gd-109"
+        ],
+        "ms": 8900.3,
+        "top_rerank": -1.5243362188339233,
+        "refused": true
+      },
+      {
+        "id": "R03",
+        "category": "refusal",
+        "question": "苹果 iPhone 16 的电池容量是多少？",
+        "docs_top5": [
+          "gd-004",
+          "vd-001",
+          "vd-001",
+          "gd-109",
+          "vd-004"
+        ],
+        "ms": 9280.5,
+        "top_rerank": -5.829419136047363,
+        "refused": true
+      },
+      {
+        "id": "R04",
+        "category": "refusal",
+        "question": "红烧肉怎么做？",
+        "docs_top5": [
+          "gd-006",
+          "gd-103",
+          "gd-114",
+          "gd-114",
+          "gd-104"
+        ],
+        "ms": 9339.6,
+        "top_rerank": -5.014778137207031,
+        "refused": true
+      },
+      {
+        "id": "R05",
+        "category": "refusal",
+        "question": "2026年世界杯冠军是谁？",
+        "docs_top5": [
+          "gd-104",
+          "gd-105",
+          "gd-114",
+          "gd-109",
+          "gd-119"
+        ],
+        "ms": 9541.4,
+        "top_rerank": -3.4915778636932373,
+        "refused": true
+      },
+      {
+        "id": "R06",
+        "category": "refusal",
+        "question": "汽车机油多久换一次？",
+        "docs_top5": [
+          "gd-101",
+          "gd-106",
+          "gd-107",
+          "gd-101",
+          "vd-001"
+        ],
+        "ms": 8848.4,
+        "top_rerank": -9.696252822875977,
+        "refused": true
+      },
+      {
+        "id": "R07",
+        "category": "refusal",
+        "question": "Python 的 GIL 是什么？",
+        "docs_top5": [
+          "vd-004",
+          "gd-109",
+          "vd-004",
+          "gd-001",
+          "gd-107"
+        ],
+        "ms": 12065.8,
+        "top_rerank": -9.283363342285156,
+        "refused": true
+      },
+      {
+        "id": "R08",
+        "category": "refusal",
+        "question": "广东广电有卖净水器吗？滤芯多久换一次？",
+        "docs_top5": [
+          "gd-001",
+          "gd-101",
+          "gd-005",
+          "gd-102",
+          "gd-109"
+        ],
+        "ms": 12553.4,
+        "top_rerank": -2.347330331802368,
+        "refused": true
+      },
+      {
+        "id": "R09",
+        "category": "refusal",
+        "question": "怎么申请公司的年假？",
+        "docs_top5": [
+          "gd-112",
+          "gd-119",
+          "gd-124",
+          "gd-114",
+          "gd-121"
+        ],
+        "ms": 11423.9,
+        "top_rerank": -3.8631346225738525,
+        "refused": true
+      },
+      {
+        "id": "R10",
+        "category": "refusal",
+        "question": "世界最高的山是哪座？",
+        "docs_top5": [
+          "gd-114",
+          "gd-105",
+          "gd-109",
+          "gd-104",
+          "gd-124"
+        ],
+        "ms": 8729.7,
+        "top_rerank": -5.194032192230225,
+        "refused": true
+      }
+    ]
+  }
+}

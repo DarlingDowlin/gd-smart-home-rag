@@ -1,0 +1,5 @@
+pymupdf
+onnxruntime
+tokenizers
+numpy
+jieba

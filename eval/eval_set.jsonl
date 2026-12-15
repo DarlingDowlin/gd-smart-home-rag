@@ -1,0 +1,55 @@
+{"id":"P01","category":"gcable_product","question":"U点家庭服务器是什么？它有哪些功能？","expected_doc_ids":["gd-001","gd-002"],"expected_keywords":["U点家庭服务器"],"should_refuse":false}
+{"id":"P02","category":"gcable_product","question":"U点家庭服务器有哪些扩展接口？","expected_doc_ids":["gd-002"],"expected_keywords":["LAN","USB"],"should_refuse":false}
+{"id":"P03","category":"gcable_product","question":"数字家庭的“一网四智”指哪几个方面？","expected_doc_ids":["gd-001"],"expected_keywords":["智能组网","智能家居","智慧看家","智慧家享"],"should_refuse":false}
+{"id":"P04","category":"gcable_product","question":"U点管家APP是做什么的？","expected_doc_ids":["gd-001"],"expected_keywords":["U点管家APP"],"should_refuse":false}
+{"id":"P05","category":"gcable_product","question":"智慧看家有哪些功能？","expected_doc_ids":["gd-001"],"expected_keywords":["实时监控","视频聊天","一键告警"],"should_refuse":false}
+{"id":"P06","category":"gcable_product","question":"智能组网能实现什么效果？","expected_doc_ids":["gd-001"],"expected_keywords":["Wi-Fi信号全屋覆盖","双千兆"],"should_refuse":false}
+{"id":"P07","category":"gcable_product","question":"广东广电的高清直播有多少套频道？","expected_doc_ids":["gd-005"],"expected_keywords":["200套"],"should_refuse":false}
+{"id":"P08","category":"gcable_product","question":"广电特色宽带有怎样的提速政策？","expected_doc_ids":["gd-004"],"expected_keywords":["10M升20/30M","100M升300/500/1000M"],"should_refuse":false}
+{"id":"P09","category":"gcable_product","question":"谷豆系列是什么？看电影怎么收费？","expected_doc_ids":["gd-006"],"expected_keywords":["6元","10万小时"],"should_refuse":false}
+{"id":"P10","category":"gcable_product","question":"谷豆TV APP有哪些功能？","expected_doc_ids":["gd-008"],"expected_keywords":["手机电视","营业厅","投屏"],"should_refuse":false}
+{"id":"P11","category":"gcable_product","question":"一个广电用户最多可以关联几部手机使用谷豆TV？","expected_doc_ids":["gd-008"],"expected_keywords":["4部手机"],"should_refuse":false}
+
+{"id":"V01","category":"vendor_product","question":"Tapo C225 支持哪些AI检测？","expected_doc_ids":["vd-004"],"expected_keywords":["people","pets","vehicles"],"should_refuse":false}
+{"id":"V02","category":"vendor_product","question":"Tapo C225 的画质分辨率是多少？","expected_doc_ids":["vd-004"],"expected_keywords":["2K QHD","2688"],"should_refuse":false}
+{"id":"V03","category":"vendor_product","question":"Tapo C225 支持什么 Wi-Fi 标准和频段？","expected_doc_ids":["vd-004"],"expected_keywords":["802.11b/g/n/ax","2.4 GHz"],"should_refuse":false}
+{"id":"V04","category":"vendor_product","question":"Tapo C225 的典型功耗是多少？","expected_doc_ids":["vd-004"],"expected_keywords":["4 W"],"should_refuse":false}
+{"id":"V05","category":"vendor_product","question":"Tapo S505D 是什么类型的设备？","expected_doc_ids":["vd-005"],"expected_keywords":["Light Switch","Dimmer"],"should_refuse":false}
+{"id":"V06","category":"vendor_product","question":"Tapo S505D 安装需要满足什么条件？","expected_doc_ids":["vd-005"],"expected_keywords":["Neutral wire","wall box","Indoor Use"],"should_refuse":false}
+{"id":"V07","category":"vendor_product","question":"Tapo S505D 支持 Matter 吗？设置时还能用什么连接？","expected_doc_ids":["vd-005"],"expected_keywords":["Matter","Bluetooth"],"should_refuse":false}
+{"id":"V08","category":"vendor_product","question":"Tapo 室内摄影机使用手册适用哪些型号？","expected_doc_ids":["vd-001"],"expected_keywords":["TC70","C200","C210","C100","C110"],"should_refuse":false}
+
+{"id":"C01","category":"pricing","question":"U点组网 WIFI5 路由器标准资费是多少？","expected_doc_ids":["gd-123"],"expected_keywords":["199元"],"should_refuse":false}
+{"id":"C02","category":"pricing","question":"U点组网 WIFI6 路由器标准资费是多少？","expected_doc_ids":["gd-123"],"expected_keywords":["399元"],"should_refuse":false}
+{"id":"C03","category":"pricing","question":"U点安防一体机价格是多少？","expected_doc_ids":["gd-123"],"expected_keywords":["999元"],"should_refuse":false}
+{"id":"C04","category":"pricing","question":"光口或网口的 U点家庭服务器标准资费是多少？","expected_doc_ids":["gd-122"],"expected_keywords":["599元"],"should_refuse":false}
+{"id":"C05","category":"pricing","question":"4K IP盒子（插入式微型机顶盒）标准资费是多少？","expected_doc_ids":["gd-122"],"expected_keywords":["299元"],"should_refuse":false}
+{"id":"C06","category":"pricing","question":"高清单向机顶盒标准资费是多少？","expected_doc_ids":["gd-122"],"expected_keywords":["580元"],"should_refuse":false}
+{"id":"C07","category":"pricing","question":"第二台 U点服务费怎么收？","expected_doc_ids":["gd-122","gd-123"],"expected_keywords":["10元"],"should_refuse":false}
+{"id":"C08","category":"pricing","question":"全屋WIFI服务费是多少？","expected_doc_ids":["gd-123"],"expected_keywords":["10元/月"],"should_refuse":false}
+{"id":"C09","category":"pricing","question":"U点安防云回看7天全天服务多少钱？","expected_doc_ids":["gd-123"],"expected_keywords":["12元/月"],"should_refuse":false}
+{"id":"C10","category":"pricing","question":"爱奇艺多屏连续包月多少钱？","expected_doc_ids":["gd-124"],"expected_keywords":["30元/月"],"should_refuse":false}
+
+{"id":"U01","category":"usage","question":"Tapo 摄像头怎么重置？","expected_doc_ids":["vd-001"],"expected_keywords":["RESET","5 秒"],"should_refuse":false}
+{"id":"U02","category":"usage","question":"Tapo 摄像头插入 microSD 卡后可以做什么？","expected_doc_ids":["vd-001"],"expected_keywords":["microSD","錄製"],"should_refuse":false}
+{"id":"U03","category":"usage","question":"Tapo 摄像头的隐私模式有什么用？","expected_doc_ids":["vd-001"],"expected_keywords":["隱私模式","停用"],"should_refuse":false}
+{"id":"U04","category":"usage","question":"Tapo 摄像头怎么设置移动侦测和侦测区域？","expected_doc_ids":["vd-001"],"expected_keywords":["偵測","區域"],"should_refuse":false}
+{"id":"U05","category":"usage","question":"Tapo 摄像头怎么开启 24 小时录制？","expected_doc_ids":["vd-001"],"expected_keywords":["24 小時","排程"],"should_refuse":false}
+{"id":"U06","category":"usage","question":"Tapo 摄像头壁挂安装要注意什么？","expected_doc_ids":["vd-001"],"expected_keywords":["底座","螺絲"],"should_refuse":false}
+
+{"id":"N01","category":"news","question":"广东广电网络的有线电视和宽带客服热线是多少？","expected_doc_ids":["gd-101"],"expected_keywords":["96956"],"should_refuse":false}
+{"id":"N02","category":"news","question":"广东广电的 AI 管家“粤悦”支持多少种方言？","expected_doc_ids":["gd-101"],"expected_keywords":["23种"],"should_refuse":false}
+{"id":"N03","category":"news","question":"广东广电网络自研的 AI 能力平台是什么系列？","expected_doc_ids":["gd-107"],"expected_keywords":["鳌鱼"],"should_refuse":false}
+{"id":"N04","category":"news","question":"广东广电网络的 AI 专员体系分为哪两类？","expected_doc_ids":["gd-106"],"expected_keywords":["AI应用专员","AI技术专员"],"should_refuse":false}
+{"id":"N05","category":"news","question":"广东广电的“平安通”是什么服务？","expected_doc_ids":["gd-118","gd-121"],"expected_keywords":["平安通","养老"],"should_refuse":false}
+
+{"id":"R01","category":"refusal","question":"今天北京天气怎么样？","expected_doc_ids":[],"expected_keywords":[],"should_refuse":true}
+{"id":"R02","category":"refusal","question":"广东广电的股票代码是多少？","expected_doc_ids":[],"expected_keywords":[],"should_refuse":true}
+{"id":"R03","category":"refusal","question":"苹果 iPhone 16 的电池容量是多少？","expected_doc_ids":[],"expected_keywords":[],"should_refuse":true}
+{"id":"R04","category":"refusal","question":"红烧肉怎么做？","expected_doc_ids":[],"expected_keywords":[],"should_refuse":true}
+{"id":"R05","category":"refusal","question":"2026年世界杯冠军是谁？","expected_doc_ids":[],"expected_keywords":[],"should_refuse":true}
+{"id":"R06","category":"refusal","question":"汽车机油多久换一次？","expected_doc_ids":[],"expected_keywords":[],"should_refuse":true}
+{"id":"R07","category":"refusal","question":"Python 的 GIL 是什么？","expected_doc_ids":[],"expected_keywords":[],"should_refuse":true}
+{"id":"R08","category":"refusal","question":"广东广电有卖净水器吗？滤芯多久换一次？","expected_doc_ids":[],"expected_keywords":[],"should_refuse":true}
+{"id":"R09","category":"refusal","question":"怎么申请公司的年假？","expected_doc_ids":[],"expected_keywords":[],"should_refuse":true}
+{"id":"R10","category":"refusal","question":"世界最高的山是哪座？","expected_doc_ids":[],"expected_keywords":[],"should_refuse":true}

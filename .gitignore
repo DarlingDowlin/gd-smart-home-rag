@@ -1,0 +1,9 @@
+.env
+__pycache__/
+*.pyc
+
+# 大文件 / 可重新生成的原始数据
+models/
+raw/
+corpus/
+_edge_profile/
