@@ -18,3 +18,10 @@ notepad .env<br>
 python app/server.py --port 8000<br>
 
 
+
+## 项目文档
+
+- [项目零基础讲解与 AI 工程师面试手册](docs/项目零基础讲解与AI工程师面试手册.md)：零基础项目讲解 + 岗位通用概念问答
+- [面试同步文档](docs/广东广电智慧家庭RAG面试同步文档.md)：完整步骤详解 + 面试追问
+- [简历项目描述](docs/简历项目描述.md)
+- 评测报告：[检索评测](eval/REPORT.md) / [生成评测](eval/REPORT_GEN.md)
