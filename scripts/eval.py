@@ -5,9 +5,10 @@
 模式：BM25 / 向量 / 混合(RRF) / 混合+Rerank
 指标：Hit@1、Hit@3、Hit@5、MRR@10、关键词覆盖@5、平均耗时、拒答准确率
 
-用法：python scripts/eval.py
-输出：eval/results.json + eval/REPORT.md
+用法：python scripts/eval.py [--backend custom|langchain]
+输出：eval/results.json + eval/REPORT.md（LangChain 版输出 *_langchain.json / REPORT_LANGCHAIN.md）
 """
+import argparse
 import json
 import re
 import statistics
@@ -56,19 +57,29 @@ def mean(vals):
 
 
 def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--backend", choices=["custom", "langchain"], default="custom")
+    args = ap.parse_args()
+
     qs = [json.loads(l) for l in open(ROOT / "eval" / "eval_set.jsonl", encoding="utf-8") if l.strip()]
-    print("评测集: %d 题（可回答 %d / 拒答 %d）" % (
-        len(qs), sum(1 for q in qs if not q["should_refuse"]), sum(1 for q in qs if q["should_refuse"])))
+    print("评测集: %d 题（可回答 %d / 拒答 %d） backend=%s" % (
+        len(qs), sum(1 for q in qs if not q["should_refuse"]), sum(1 for q in qs if q["should_refuse"]), args.backend))
+
+    retrieve_fn = retrieve
+    if args.backend == "langchain":
+        from langchain_rag import retrieve as lc_retrieve
+        retrieve_fn = lc_retrieve
 
     # 预热：先加载一次模型，避免第一次查询把加载时间算进延迟
-    retrieve("预热查询", mode="hybrid", topk=5, rerank=True)
+    retrieve_fn("预热查询", mode="hybrid", topk=5, rerank=True)
 
-    results = {"benchmark": "eval/eval_set.jsonl", "total": len(qs), "modes": {}, "details": {}}
+    results = {"backend": args.backend, "benchmark": "eval/eval_set.jsonl", "total": len(qs),
+               "modes": {}, "details": {}}
     for label, mode, rerank in MODES:
         per = []
         for q in qs:
             t0 = time.perf_counter()
-            r = retrieve(q["question"], mode=mode, topk=10, rerank=rerank, rerank_topn=20)
+            r = retrieve_fn(q["question"], mode=mode, topk=10, rerank=rerank, rerank_topn=20)
             ms = (time.perf_counter() - t0) * 1000
             hits = r["hits"]
             doc_ids = [h["chunk_id"].split("::")[0] for h in hits]
@@ -127,14 +138,17 @@ def main():
             print("  拒答: 召回=%.2f  误拒=%.2f  总准确=%.2f  TP/FN/FP/TN=%s" % (
                 agg["refusal_recall"], agg["false_refusal_rate"], agg["refusal_accuracy"], agg["refusal_tp_fn_fp_tn"]))
 
-    (ROOT / "eval" / "results.json").write_text(
-        json.dumps(results, ensure_ascii=False, indent=2), encoding="utf-8")
+    suffix = "_langchain" if args.backend == "langchain" else ""
+    out_json = ROOT / "eval" / ("results%s.json" % suffix)
+    out_md = ROOT / "eval" / ("REPORT%s.md" % suffix.upper())
+    out_json.write_text(json.dumps(results, ensure_ascii=False, indent=2), encoding="utf-8")
 
     # ---------- REPORT.md ----------
-    lines = ["# 评测报告（12/15）", "",
+    title = "评测报告（LangChain 版）" if args.backend == "langchain" else "评测报告（12/15）"
+    lines = ["# " + title, "",
              "评测集：`eval/eval_set.jsonl`，共 %d 题（可回答 40 / 拒答 10）。" % len(qs),
              "评测口径：检索结果按 chunk 的 doc_id 命中即算找到；MRR 取第一条命中排名的倒数；"
-             "关键词覆盖@5 是标准要点在 top5 文本里出现的比例（生成质量代理指标，LLM 生成待配 key 后补）。", "",
+             "关键词覆盖@5 是标准要点在 top5 文本里出现的比例（生成质量评测见 REPORT_GEN / REPORT_GEN_LANGCHAIN）。", "",
              "| 方法 | Hit@1 | Hit@3 | Hit@5 | MRR@10 | 关键词覆盖@5 | 平均耗时 |",
              "|---|---|---|---|---|---|---|"]
     for label, _, _ in MODES:
@@ -162,8 +176,8 @@ def main():
             if not x["hit3"]:
                 lines.append("- [未命中] %s %s：rank=%s top5=%s" % (
                     x["id"], x["question"], x["rank"], x["docs_top5"]))
-    (ROOT / "eval" / "REPORT.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
-    print("-> eval/results.json, eval/REPORT.md")
+    out_md.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    print("-> eval/%s, eval/%s" % (out_json.name, out_md.name))
     return 0
 
 

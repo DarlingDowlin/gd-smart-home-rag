@@ -7,6 +7,7 @@
 """
 import argparse
 import json
+import os
 import sys
 import threading
 import time
@@ -31,6 +32,13 @@ def warmup():
         get_embedder()
         get_reranker()
         print("[warmup] models loaded in %.1fs" % (time.time() - t0), flush=True)
+        try:
+            from langchain_rag import get_faiss, load_documents
+            load_documents()
+            get_faiss()
+            print("[warmup] langchain retriever ready", flush=True)
+        except Exception as e:
+            print("[warmup] langchain unavailable: %r" % (e,), flush=True)
     except Exception as e:
         print("[warmup] failed: %r" % (e,), flush=True)
 
@@ -81,8 +89,11 @@ class Handler(BaseHTTPRequestHandler):
             rerank = bool(payload.get("rerank", True))
             topk = int(payload.get("topk", 5))
             rrn = int(payload.get("rerank_topn", 10))
+            backend = (payload.get("backend") or os.environ.get("RAG_BACKEND") or "langchain").lower()
             t0 = time.time()
-            r = rag_answer.answer(q, topk=topk, rerank=rerank, rerank_topn=rrn, mode=mode)
+            r = rag_answer.answer(q, topk=topk, rerank=rerank, rerank_topn=rrn,
+                                  mode=mode, backend=backend)
+            r["backend"] = r.get("backend", backend)
             r["elapsed_ms"] = round((time.time() - t0) * 1000)
             self._send(200, json.dumps(r, ensure_ascii=False))
         except Exception as e:

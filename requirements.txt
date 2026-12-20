@@ -3,3 +3,9 @@ onnxruntime
 tokenizers
 numpy
 jieba
+langchain-core
+langchain-community
+langchain-classic
+langchain-openai
+faiss-cpu
+rank-bm25

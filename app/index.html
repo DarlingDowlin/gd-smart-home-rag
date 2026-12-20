@@ -114,6 +114,7 @@
     font-family:var(--sans); font-size:11px; font-weight:600; letter-spacing:.06em;
     padding:2px 4px; outline:none; cursor:pointer;
   }
+  .ctrls{display:flex; align-items:center; gap:16px; flex-wrap:wrap}
 
   .examples{display:flex; flex-wrap:wrap; gap:8px; margin-top:18px}
   .ex{
@@ -309,9 +310,14 @@
         <button class="tab lbl" data-mode="vector">向量</button>
         <button class="tab lbl" data-mode="bm25">BM25</button>
       </nav>
-      <label class="topk lbl">TOP K
-        <select id="topk"><option>3</option><option selected>5</option><option>8</option></select>
-      </label>
+      <div class="ctrls">
+        <label class="topk lbl">ENGINE
+          <select id="engine"><option value="langchain" selected>LangChain</option><option value="custom">自研</option></select>
+        </label>
+        <label class="topk lbl">TOP K
+          <select id="topk"><option>3</option><option selected>5</option><option>8</option></select>
+        </label>
+      </div>
     </div>
     <div class="examples" id="examples"></div>
   </section>
@@ -416,6 +422,7 @@ function render(r) {
   if (r.refused) badges.push(`<span class="badge bad">已拒答</span>`);
   if (r.llm_used) badges.push(`<span class="badge ok">LLM 生成</span>`);
   else if (!r.refused) badges.push(`<span class="badge warn">抽取式兜底</span>`);
+  if (r.backend) badges.push(`<span class="badge">${r.backend === "langchain" ? "LangChain" : "自研"}</span>`);
   if (r.elapsed_ms != null) badges.push(`<span class="badge">${r.elapsed_ms} ms</span>`);
   if (r.refuse_reason) badges.push(`<span class="badge">${esc(r.refuse_reason)}</span>`);
   $("badges").innerHTML = badges.join("");
@@ -453,6 +460,7 @@ async function ask() {
   const modeSel = currentMode;
   const rerank = modeSel === "hybrid+rerank";
   const mode = rerank ? "hybrid" : modeSel;
+  const backend = $("engine") ? $("engine").value : "langchain";
   $("ask").disabled = true;
   $("resultCard").classList.remove("hidden");
   $("qShow").textContent = "Q：" + q;
@@ -466,7 +474,7 @@ async function ask() {
   try {
     const resp = await fetch("/api/answer", {
       method: "POST", headers: {"Content-Type": "application/json"},
-      body: JSON.stringify({question: q, mode: mode, rerank: rerank, topk: Number($("topk").value), rerank_topn: 20})
+      body: JSON.stringify({question: q, mode: mode, rerank: rerank, topk: Number($("topk").value), rerank_topn: 20, backend: backend})
     });
     const data = await resp.json();
     if (!resp.ok || data.error) throw new Error(data.error || ("HTTP " + resp.status));

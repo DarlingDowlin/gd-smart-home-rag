@@ -87,13 +87,15 @@ def mean(vals):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--rerank-topn", type=int, default=20)
+    ap.add_argument("--backend", choices=["custom", "langchain"], default="custom")
     ap.add_argument("--recalc", action="store_true", help="不调用 LLM，用已有结果重算指标")
     args = ap.parse_args()
+    suffix = "_langchain" if args.backend == "langchain" else ""
     qs = [json.loads(l) for l in open(ROOT / "eval" / "eval_set.jsonl", encoding="utf-8") if l.strip()]
 
     per = []
     if args.recalc:
-        existing = json.loads((ROOT / "eval" / "gen_results.json").read_text(encoding="utf-8"))
+        existing = json.loads((ROOT / "eval" / ("gen_results%s.json" % suffix)).read_text(encoding="utf-8"))
         per = existing["questions"]
         qmap = {q["id"]: q for q in qs}
         for x in per:
@@ -109,7 +111,8 @@ def main():
         for i, q in enumerate(qs, 1):
             t0 = time.perf_counter()
             try:
-                r = rag_answer(q["question"], topk=5, rerank=True, rerank_topn=rerank_topn, mode="hybrid")
+                r = rag_answer(q["question"], topk=5, rerank=True, rerank_topn=rerank_topn,
+                               mode="hybrid", backend=args.backend)
                 err = None
             except Exception as e:
                 r, err = None, repr(e)
@@ -168,11 +171,14 @@ def main():
     agg["by_category_kw_cov"] = {CAT_NAMES.get(c, c): mean([x.get("kw_cov") for x in v if not x.get("refused")])
                                  for c, v in by_cat.items()}
 
-    out = {"aggregate": agg, "rerank_topn": rerank_topn, "questions": per}
-    (ROOT / "eval" / "gen_results.json").write_text(json.dumps(out, ensure_ascii=False, indent=2), encoding="utf-8")
+    out = {"backend": args.backend, "aggregate": agg, "rerank_topn": rerank_topn, "questions": per}
+    out_json = ROOT / "eval" / ("gen_results%s.json" % suffix)
+    out_md = ROOT / "eval" / ("REPORT_GEN%s.md" % (suffix.upper()))
+    out_json.write_text(json.dumps(out, ensure_ascii=False, indent=2), encoding="utf-8")
 
     # ---------- REPORT_GEN.md ----------
-    lines = ["# 生成质量评测报告（LLM 真调）", "",
+    title = "生成质量评测报告（LangChain 版）" if args.backend == "langchain" else "生成质量评测报告（LLM 真调）"
+    lines = ["# " + title, "",
              "评测方式：50 题走完整链路（hybrid 检索 → rerank top%d → DeepSeek 生成 → 引用/拒答）。" % rerank_topn,
              "指标口径：答案关键点覆盖率 = 标准要点在回答中出现的比例（做了繁简/中英同义归一，原字面匹配值也保留）；"
              "引用命中率 = 回答引用到的文档中包含期望文档的比例；拒答按声明口径统计。", "",
@@ -202,15 +208,20 @@ def main():
                 lines.append("- [关键点未全中] %s %s：kw_cov=%.2f" % (x["id"], x["question"], x["kw_cov"]))
             elif not x.get("citation_hit"):
                 lines.append("- [引用没命中期望来源] %s %s：引用=%s" % (x["id"], x["question"], x.get("citation_docs")))
-    lines += ["", "## 说明", "",
-              "- 5 道误拒里：V02/V04/V07 是检索层 rerank 分数 < 0 被拒；P03/V03 是 LLM 判断资料不足（llm_no_answer）。",
-              "- V03「Tapo C225 支持什么 Wi-Fi 标准和频段」：检索返回了 vd-004 文档的错块（文档级 Hit 算命中，但块不对），"
-              "LLM 拒答是对的——说明**文档级命中会高估检索质量，应补 chunk 级/答案级评测**。",
-              "- P03「一网四智」：资料里没有显式定义四个词，LLM 选择拒答，属于可接受的保守行为。",
-              "- 生成质量指标：引用命中率 1.00、关键点覆盖 0.97（归一后），人工抽查 V01/V05/U04 等回答内容正确。"]
-    (ROOT / "eval" / "REPORT_GEN.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
+    if args.backend == "custom":
+        lines += ["", "## 说明", "",
+                  "- 5 道误拒里：V02/V04/V07 是检索层 rerank 分数 < 0 被拒；P03/V03 是 LLM 判断资料不足（llm_no_answer）。",
+                  "- V03「Tapo C225 支持什么 Wi-Fi 标准和频段」：检索返回了 vd-004 文档的错块（文档级 Hit 算命中，但块不对），"
+                  "LLM 拒答是对的——说明**文档级命中会高估检索质量，应补 chunk 级/答案级评测**。",
+                  "- P03「一网四智」：资料里没有显式定义四个词，LLM 选择拒答，属于可接受的保守行为。",
+                  "- 生成质量指标：引用命中率 1.00、关键点覆盖 0.97（归一后），人工抽查 V01/V05/U04 等回答内容正确。"]
+    else:
+        lines += ["", "## 说明", "",
+                  "- 本次为 LangChain 后端评测：检索/重排/生成链路通过 LangChain 组件编排，模型与提示词与自研版保持一致。",
+                  "- 口径与自研版相同；失败案例见上方列表，指标按同一套脚本计算。"]
+    out_md.write_text("\n".join(lines) + "\n", encoding="utf-8")
     print("AGG:", json.dumps(agg, ensure_ascii=False))
-    print("-> eval/gen_results.json, eval/REPORT_GEN.md")
+    print("-> eval/%s, eval/%s" % (out_json.name, out_md.name))
     return 0
 
 

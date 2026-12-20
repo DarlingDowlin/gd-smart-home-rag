@@ -114,7 +114,15 @@ def extract_citations(answer, hits):
     return citations
 
 
-def answer(question, topk=5, rerank=True, rerank_topn=20, mode="hybrid"):
+def answer(question, topk=5, rerank=True, rerank_topn=20, mode="hybrid", backend=None):
+    backend = (backend or os.environ.get("RAG_BACKEND") or "custom").lower()
+    if backend == "langchain":
+        from langchain_rag import answer_langchain
+        return answer_langchain(question, topk=topk, rerank=rerank,
+                                rerank_topn=rerank_topn, mode=mode)
+    if backend not in ("custom", "legacy"):
+        raise ValueError("unknown backend: %s" % backend)
+
     hits = retrieve(question, mode=mode, topk=topk, rerank=rerank, rerank_topn=rerank_topn)["hits"]
 
     # 拒答闸一：rerank 最高分太低 → 资料里没有相关内容
@@ -211,11 +219,13 @@ def main():
     ap.add_argument("--mode", choices=["bm25", "vector", "hybrid"], default="hybrid")
     ap.add_argument("--no-rerank", action="store_true")
     ap.add_argument("--rerank-topn", type=int, default=20)
+    ap.add_argument("--backend", choices=["custom", "langchain"], default=None,
+                    help="检索/生成链路：custom=原手写实现，langchain=LangChain 版")
     ap.add_argument("--json", action="store_true")
     args = ap.parse_args()
 
     r = answer(args.question, args.topk, rerank=not args.no_rerank,
-               rerank_topn=args.rerank_topn, mode=args.mode)
+               rerank_topn=args.rerank_topn, mode=args.mode, backend=args.backend)
     if args.json:
         print(json.dumps(r, ensure_ascii=False, indent=2))
         return 0
