@@ -1,0 +1,1389 @@
+{
+  "backend": "langchain",
+  "aggregate": {
+    "total": 50,
+    "llm_used": 37,
+    "errors": 0,
+    "refusal_recall": 1.0,
+    "false_refusal_rate": 0.15,
+    "refusal_accuracy": 0.88,
+    "refusal_tp_fn_fp_tn": [
+      10,
+      0,
+      6,
+      34
+    ],
+    "answer_kw_cov_avg": 0.9657,
+    "answer_kw_cov_raw_avg": 0.8333,
+    "citation_hit_rate": 1.0,
+    "has_citation_rate": 1.0,
+    "avg_ms": 25981.4,
+    "by_category_kw_cov": {
+      "广电产品": 0.963,
+      "友商产品": 0.7917,
+      "资费": 1.0,
+      "使用/故障": 1.0,
+      "新闻/背景": 1.0
+    }
+  },
+  "rerank_topn": 20,
+  "questions": [
+    {
+      "id": "P01",
+      "category": "gcable_product",
+      "question": "U点家庭服务器是什么？它有哪些功能？",
+      "should_refuse": false,
+      "elapsed_ms": 79317.5,
+      "error": null,
+      "answer": "U点家庭服务器又称家庭智能网关，是接入广电网络、把电视、宽带、通信信号以有线＋无线方式在家庭内分发，并将业务提供给各种家庭终端的新一代智慧家庭生活开放服务平台 [1]。它基于互联网和物联网技术，为广东广电网络用户升级打造云管端一体化服务平台 [2]。\n\n主要功能包括：\n\n1. **信号分发与终端互联**：接入广电网络，将电视、宽带、通信三网信号以有线＋无线方式在家庭内分发，连接智能媒体终端、智能家居终端、通信终端等，实现智能终端之间的互联互通 [1][2]。\n2. **承载多种业务**：承载电视直播、视频点播、宽带网络、远程安防、远程教育、远程医疗、视频通话、应急指挥、智能家居等物联网业务 [2]。\n3. **智能组网**：通过同轴猫、路由器、电力猫、AP面板等组网终端实现Wi-Fi信号全屋覆盖和双千兆端到端连接，提供全屋无死角、高速稳定的上网服务，以及网络拓扑、网络体检、网络可视化、黑白名单、无线设置、数据分析、潜客标签等增值服务 [1]。\n4. **智能家居**：基于开放的IoT生态，与行业头部厂家合作，提供智能控制、智能照明、智能影音、智能健康、智能家电等系列化智能产品，通过用户与产品联动让家居生活更智能化 [1]。\n5. **智慧看家**：面向家庭及泛家庭场景提供智能安防及亲情看护服务，利用多媒体通信、人工智能、视频AI技术，提供实时监控、视频聊天、亲朋分享、云端存储、AI服务、一键告警、短信提醒、上门巡检、安全保险等功能 [1]。\n6. **扩展能力**：具备RF信号输入、多个LAN和USB接口 [2]。\n\n说明：具体型号及功能以当地营业厅公示为准 [2]。",
+      "refused": false,
+      "refuse_reason": null,
+      "llm_used": true,
+      "citations": [
+        {
+          "index": 1,
+          "title": "数字家庭",
+          "vendor": "广东广电网络",
+          "page": null,
+          "url": "https://www.gcable.com.cn/gdcp/znjj/index.html",
+          "chunk_id": "gd-001::c000"
+        },
+        {
+          "index": 2,
+          "title": "智能网关",
+          "vendor": "广东广电网络",
+          "page": null,
+          "url": "https://www.gcable.com.cn/gdcp/znwg/index.html",
+          "chunk_id": "gd-002::c000"
+        }
+      ],
+      "kw_cov_raw": 1.0,
+      "kw_cov": 1.0,
+      "citation_docs": [
+        "gd-001",
+        "gd-002"
+      ],
+      "citation_hit": true,
+      "has_citation": true
+    },
+    {
+      "id": "P02",
+      "category": "gcable_product",
+      "question": "U点家庭服务器有哪些扩展接口？",
+      "should_refuse": false,
+      "elapsed_ms": 25438.5,
+      "error": null,
+      "answer": "U点家庭服务器具备RF信号输入、多个LAN和USB接口，扩展能力丰富 [1]。",
+      "refused": false,
+      "refuse_reason": null,
+      "llm_used": true,
+      "citations": [
+        {
+          "index": 1,
+          "title": "智能网关",
+          "vendor": "广东广电网络",
+          "page": null,
+          "url": "https://www.gcable.com.cn/gdcp/znwg/index.html",
+          "chunk_id": "gd-002::c000"
+        }
+      ],
+      "kw_cov_raw": 1.0,
+      "kw_cov": 1.0,
+      "citation_docs": [
+        "gd-002"
+      ],
+      "citation_hit": true,
+      "has_citation": true
+    },
+    {
+      "id": "P03",
+      "category": "gcable_product",
+      "question": "数字家庭的“一网四智”指哪几个方面？",
+      "should_refuse": false,
+      "elapsed_ms": 29995.1,
+      "error": null,
+      "answer": "资料不足，无法回答该问题。",
+      "refused": true,
+      "refuse_reason": "llm_no_answer",
+      "llm_used": true,
+      "citations": [],
+      "kw_cov_raw": 0.0,
+      "kw_cov": 0.0,
+      "citation_docs": [],
+      "citation_hit": false,
+      "has_citation": false
+    },
+    {
+      "id": "P04",
+      "category": "gcable_product",
+      "question": "U点管家APP是做什么的？",
+      "should_refuse": false,
+      "elapsed_ms": 35073.7,
+      "error": null,
+      "answer": "U点管家APP是广东广电网络针对数字家庭业务精心打造的一款家庭综合服务应用APP，是广东广电数字家庭业务移动端的统一入口，为用户提供高品质的数字家庭类应用及服务 [1]。它能够轻松实现家庭智能网关、智能组网、智慧看家、智能家居、智慧家享等\"一网四智\"数字家庭产品的管理和操控 [1]。其功能板块包括：U家（\"一网四智\"数字家庭产品的统一纳管）、生活（\"设备+内容+服务\"智慧家享增值服务）、商城（\"U点购物\"大小屏联动线上购物商城）、我的（\"家庭用户\"个人信息和系统信息集中管理）[1]。",
+      "refused": false,
+      "refuse_reason": null,
+      "llm_used": true,
+      "citations": [
+        {
+          "index": 1,
+          "title": "数字家庭",
+          "vendor": "广东广电网络",
+          "page": null,
+          "url": "https://www.gcable.com.cn/gdcp/znjj/index.html",
+          "chunk_id": "gd-001::c001"
+        }
+      ],
+      "kw_cov_raw": 1.0,
+      "kw_cov": 1.0,
+      "citation_docs": [
+        "gd-001"
+      ],
+      "citation_hit": true,
+      "has_citation": true
+    },
+    {
+      "id": "P05",
+      "category": "gcable_product",
+      "question": "智慧看家有哪些功能？",
+      "should_refuse": false,
+      "elapsed_ms": 23632.4,
+      "error": null,
+      "answer": "智慧看家为用户提供实时监控、视频聊天、亲朋分享、云端存储、AI服务、一键告警、短信提醒、上门巡检、安全保险等功能及服务，满足用户从看家护院、防火防盗、亲情看护的全方位安全诉求 [1][2]。",
+      "refused": false,
+      "refuse_reason": null,
+      "llm_used": true,
+      "citations": [
+        {
+          "index": 1,
+          "title": "数字家庭",
+          "vendor": "广东广电网络",
+          "page": null,
+          "url": "https://www.gcable.com.cn/gdcp/znjj/index.html",
+          "chunk_id": "gd-001::c000"
+        },
+        {
+          "index": 2,
+          "title": "数字家庭",
+          "vendor": "广东广电网络",
+          "page": null,
+          "url": "https://www.gcable.com.cn/gdcp/znjj/index.html",
+          "chunk_id": "gd-001::c001"
+        }
+      ],
+      "kw_cov_raw": 1.0,
+      "kw_cov": 1.0,
+      "citation_docs": [
+        "gd-001"
+      ],
+      "citation_hit": true,
+      "has_citation": true
+    },
+    {
+      "id": "P06",
+      "category": "gcable_product",
+      "question": "智能组网能实现什么效果？",
+      "should_refuse": false,
+      "elapsed_ms": 24964.4,
+      "error": null,
+      "answer": "智能组网通过同轴猫、路由器、电力猫、AP面板等组网终端实现Wi-Fi信号全屋覆盖，实现双千兆端到端连接，为用户提供全屋无死角、高速稳定的上网服务 [1]。同时可提供网络拓扑、网络体检、网络可视化、黑白名单、无线设置、数据分析、潜客标签等增值服务 [1]。搭配智能网关使用智能组网，可实现电脑、平板、手机多个终端同时上网，无需配置自动组网 [2]。",
+      "refused": false,
+      "refuse_reason": null,
+      "llm_used": true,
+      "citations": [
+        {
+          "index": 1,
+          "title": "数字家庭",
+          "vendor": "广东广电网络",
+          "page": null,
+          "url": "https://www.gcable.com.cn/gdcp/znjj/index.html",
+          "chunk_id": "gd-001::c000"
+        },
+        {
+          "index": 2,
+          "title": "特色宽带",
+          "vendor": "广东广电网络",
+          "page": null,
+          "url": "https://www.gcable.com.cn/gdcp/tskd/index.html",
+          "chunk_id": "gd-004::c000"
+        }
+      ],
+      "kw_cov_raw": 1.0,
+      "kw_cov": 1.0,
+      "citation_docs": [
+        "gd-001",
+        "gd-004"
+      ],
+      "citation_hit": true,
+      "has_citation": true
+    },
+    {
+      "id": "P07",
+      "category": "gcable_product",
+      "question": "广东广电的高清直播有多少套频道？",
+      "should_refuse": false,
+      "elapsed_ms": 25458.8,
+      "error": null,
+      "answer": "广东广电网络提供超过200套4K、高清、标清直播频道，涵盖境外频道、央视频道、各地卫视频道、本地电视频道、专业付费频道等 [1]。",
+      "refused": false,
+      "refuse_reason": null,
+      "llm_used": true,
+      "citations": [
+        {
+          "index": 1,
+          "title": "高清直播",
+          "vendor": "广东广电网络",
+          "page": null,
+          "url": "https://www.gcable.com.cn/gdcp/gqzb/index.html",
+          "chunk_id": "gd-005::c000"
+        }
+      ],
+      "kw_cov_raw": 1.0,
+      "kw_cov": 1.0,
+      "citation_docs": [
+        "gd-005"
+      ],
+      "citation_hit": true,
+      "has_citation": true
+    },
+    {
+      "id": "P08",
+      "category": "gcable_product",
+      "question": "广电特色宽带有怎样的提速政策？",
+      "should_refuse": false,
+      "elapsed_ms": 24177.4,
+      "error": null,
+      "answer": "资料不足，无法回答该问题。",
+      "refused": true,
+      "refuse_reason": "retrieval_low_score",
+      "llm_used": false,
+      "citations": [],
+      "kw_cov_raw": 0.0,
+      "kw_cov": 0.0,
+      "citation_docs": [],
+      "citation_hit": false,
+      "has_citation": false
+    },
+    {
+      "id": "P09",
+      "category": "gcable_product",
+      "question": "谷豆系列是什么？看电影怎么收费？",
+      "should_refuse": false,
+      "elapsed_ms": 33446.3,
+      "error": null,
+      "answer": "谷豆系列是广东广电网络重点打造的家庭影视点播专区，一家老小都适合观看，常年保持超10万小时的节目量，策划上线超500个内容专题，内容涵盖各大卫视、爱奇艺、优酷、腾讯、芒果TV等优质节目内容 [5]。\n\n看电影方面，谷豆系列打造了“6元在家看大片”的有线电视网络观影平台，采用“好影片+低价格+后付费+在家看”的付费家庭院线观影模式，片源覆盖100%国内院线优质影片以及70%北美院线热映影片 [5]。",
+      "refused": false,
+      "refuse_reason": null,
+      "llm_used": true,
+      "citations": [
+        {
+          "index": 5,
+          "title": "谷豆系列",
+          "vendor": "广东广电网络",
+          "page": null,
+          "url": "https://www.gcable.com.cn/gdcp/gdxl/index.html",
+          "chunk_id": "gd-006::c000"
+        }
+      ],
+      "kw_cov_raw": 1.0,
+      "kw_cov": 1.0,
+      "citation_docs": [
+        "gd-006"
+      ],
+      "citation_hit": true,
+      "has_citation": true
+    },
+    {
+      "id": "P10",
+      "category": "gcable_product",
+      "question": "谷豆TV APP有哪些功能？",
+      "should_refuse": false,
+      "elapsed_ms": 23889.2,
+      "error": null,
+      "answer": "谷豆TV APP的功能包括：\n\n1. **电视直播**：提供电视直播业务，接入广电网络即可收看各路电视台直播节目 [1]。\n2. **点播内容**：提供高质量影视点播内容，精选点播媒资免费观看，并有谷豆影视专题、多种题材内容 [1]。\n3. **内容精选**：首页头条优质内容精选，囊括精彩直播、点播资源、网络短视频、图文等多种内容形态，并按每日多个高频使用时间节点推送节目 [1]。\n4. **地市荟萃**：网罗本地优质电视节目内容，打造粤味文化专区 [1]。\n5. **自助缴费**：在“谷豆TV-营业厅”注册关联后可自助缴费 [1]。\n6. **多屏互动**：手机可秒变遥控器，支持声控搜索；支持一键投屏到电视大屏 [1]。\n7. **无贴片广告**：没有任何贴片广告，注册接入广电网络后即点即播零等待 [1]。\n8. **注册与会员关联**：打开APP在“我的”中点击“登陆/注册”，输入手机号即可注册；广电用户关联机顶盒CA卡/U点家庭服务器（或宽带账号）可成为VIP会员，最多可关联4部手机 [2]。",
+      "refused": false,
+      "refuse_reason": null,
+      "llm_used": true,
+      "citations": [
+        {
+          "index": 1,
+          "title": "谷豆TV",
+          "vendor": "广东广电网络",
+          "page": null,
+          "url": "https://www.gcable.com.cn/gdcp/gdtv/index.html",
+          "chunk_id": "gd-008::c000"
+        },
+        {
+          "index": 2,
+          "title": "谷豆TV",
+          "vendor": "广东广电网络",
+          "page": null,
+          "url": "https://www.gcable.com.cn/gdcp/gdtv/index.html",
+          "chunk_id": "gd-008::c001"
+        }
+      ],
+      "kw_cov_raw": 0.6666666666666666,
+      "kw_cov": 0.6666666666666666,
+      "citation_docs": [
+        "gd-008"
+      ],
+      "citation_hit": true,
+      "has_citation": true
+    },
+    {
+      "id": "P11",
+      "category": "gcable_product",
+      "question": "一个广电用户最多可以关联几部手机使用谷豆TV？",
+      "should_refuse": false,
+      "elapsed_ms": 24680.8,
+      "error": null,
+      "answer": "一个广电用户最多可关联4部手机使用谷豆TV [1]。",
+      "refused": false,
+      "refuse_reason": null,
+      "llm_used": true,
+      "citations": [
+        {
+          "index": 1,
+          "title": "谷豆TV",
+          "vendor": "广东广电网络",
+          "page": null,
+          "url": "https://www.gcable.com.cn/gdcp/gdtv/index.html",
+          "chunk_id": "gd-008::c001"
+        }
+      ],
+      "kw_cov_raw": 1.0,
+      "kw_cov": 1.0,
+      "citation_docs": [
+        "gd-008"
+      ],
+      "citation_hit": true,
+      "has_citation": true
+    },
+    {
+      "id": "V01",
+      "category": "vendor_product",
+      "question": "Tapo C225 支持哪些AI检测？",
+      "should_refuse": false,
+      "elapsed_ms": 22830.2,
+      "error": null,
+      "answer": "Tapo C225 支持运动检测、人物检测、宠物检测、车辆检测和越线检测 [2]。",
+      "refused": false,
+      "refuse_reason": null,
+      "llm_used": true,
+      "citations": [
+        {
+          "index": 2,
+          "title": "Tapo C225 产品数据表",
+          "vendor": "TP-LINK Tapo",
+          "page": 5,
+          "url": "https://static.tp-link.com/upload/product-overview/2024/202403/20240319/Tapo%20C225%202.0%262.6%262.8_Datasheet.pdf",
+          "chunk_id": "vd-004::p05::c000"
+        }
+      ],
+      "kw_cov_raw": 0.0,
+      "kw_cov": 1.0,
+      "citation_docs": [
+        "vd-004"
+      ],
+      "citation_hit": true,
+      "has_citation": true
+    },
+    {
+      "id": "V02",
+      "category": "vendor_product",
+      "question": "Tapo C225 的画质分辨率是多少？",
+      "should_refuse": false,
+      "elapsed_ms": 19167.7,
+      "error": null,
+      "answer": "资料不足，无法回答该问题。",
+      "refused": true,
+      "refuse_reason": "retrieval_low_score",
+      "llm_used": false,
+      "citations": [],
+      "kw_cov_raw": 0.0,
+      "kw_cov": 0.0,
+      "citation_docs": [],
+      "citation_hit": false,
+      "has_citation": false
+    },
+    {
+      "id": "V03",
+      "category": "vendor_product",
+      "question": "Tapo C225 支持什么 Wi-Fi 标准和频段？",
+      "should_refuse": false,
+      "elapsed_ms": 17305.5,
+      "error": null,
+      "answer": "资料不足，无法回答该问题。",
+      "refused": true,
+      "refuse_reason": "llm_no_answer",
+      "llm_used": true,
+      "citations": [],
+      "kw_cov_raw": 0.0,
+      "kw_cov": 0.0,
+      "citation_docs": [],
+      "citation_hit": false,
+      "has_citation": false
+    },
+    {
+      "id": "V04",
+      "category": "vendor_product",
+      "question": "Tapo C225 的典型功耗是多少？",
+      "should_refuse": false,
+      "elapsed_ms": 21508.0,
+      "error": null,
+      "answer": "资料不足，无法回答该问题。",
+      "refused": true,
+      "refuse_reason": "retrieval_low_score",
+      "llm_used": false,
+      "citations": [],
+      "kw_cov_raw": 0.0,
+      "kw_cov": 0.0,
+      "citation_docs": [],
+      "citation_hit": false,
+      "has_citation": false
+    },
+    {
+      "id": "V05",
+      "category": "vendor_product",
+      "question": "Tapo S505D 是什么类型的设备？",
+      "should_refuse": false,
+      "elapsed_ms": 26603.3,
+      "error": null,
+      "answer": "Tapo S505D 是一款智能 Wi-Fi 调光开关（单极），支持语音控制、远程控制、亮度控制、渐亮渐暗开关、日程安排等功能 [1]。",
+      "refused": false,
+      "refuse_reason": null,
+      "llm_used": true,
+      "citations": [
+        {
+          "index": 1,
+          "title": "Tapo S505D 产品数据表",
+          "vendor": "TP-LINK Tapo",
+          "page": 1,
+          "url": "https://static.tp-link.com/upload/product-overview/2023/202305/20230509/Tapo%20S505D(US)1.0_Datasheet_V1.pdf",
+          "chunk_id": "vd-005::p01::c000"
+        }
+      ],
+      "kw_cov_raw": 0.0,
+      "kw_cov": 0.5,
+      "citation_docs": [
+        "vd-005"
+      ],
+      "citation_hit": true,
+      "has_citation": true
+    },
+    {
+      "id": "V06",
+      "category": "vendor_product",
+      "question": "Tapo S505D 安装需要满足什么条件？",
+      "should_refuse": false,
+      "elapsed_ms": 31863.5,
+      "error": null,
+      "answer": "Tapo S505D 安装需要满足以下条件：\n\n- 墙盒内需有零线（Neutral wire in wall box）[1]。\n- 额定电压为 120 V~ 60 Hz [2]。\n- 最大负载：白炽灯/卤素灯 300W，LED 灯（TRIAC 可调光）150W [2]。\n- 工作温度 0 ºC–40 ºC，工作湿度 10%–90%RH（无凝露）[2]。\n- 不可在潮湿环境或户外使用 [2]。\n- 无线连接为 IEEE 802.11b/g/n，2.4 GHz Wi-Fi；设置时使用蓝牙 4.2 [2]。",
+      "refused": false,
+      "refuse_reason": null,
+      "llm_used": true,
+      "citations": [
+        {
+          "index": 1,
+          "title": "Tapo S505D 产品数据表",
+          "vendor": "TP-LINK Tapo",
+          "page": 7,
+          "url": "https://static.tp-link.com/upload/product-overview/2023/202305/20230509/Tapo%20S505D(US)1.0_Datasheet_V1.pdf",
+          "chunk_id": "vd-005::p07::c002"
+        },
+        {
+          "index": 2,
+          "title": "Tapo S505D 产品数据表",
+          "vendor": "TP-LINK Tapo",
+          "page": 7,
+          "url": "https://static.tp-link.com/upload/product-overview/2023/202305/20230509/Tapo%20S505D(US)1.0_Datasheet_V1.pdf",
+          "chunk_id": "vd-005::p07::c001"
+        }
+      ],
+      "kw_cov_raw": 0.6666666666666666,
+      "kw_cov": 0.6666666666666666,
+      "citation_docs": [
+        "vd-005"
+      ],
+      "citation_hit": true,
+      "has_citation": true
+    },
+    {
+      "id": "V07",
+      "category": "vendor_product",
+      "question": "Tapo S505D 支持 Matter 吗？设置时还能用什么连接？",
+      "should_refuse": false,
+      "elapsed_ms": 16240.7,
+      "error": null,
+      "answer": "资料不足，无法回答该问题。",
+      "refused": true,
+      "refuse_reason": "retrieval_low_score",
+      "llm_used": false,
+      "citations": [],
+      "kw_cov_raw": 0.0,
+      "kw_cov": 0.0,
+      "citation_docs": [],
+      "citation_hit": false,
+      "has_citation": false
+    },
+    {
+      "id": "V08",
+      "category": "vendor_product",
+      "question": "Tapo 室内摄影机使用手册适用哪些型号？",
+      "should_refuse": false,
+      "elapsed_ms": 15022.1,
+      "error": null,
+      "answer": "Tapo 室内摄影机使用手册适用的型号为：TC70、Tapo C200、Tapo C210、Tapo C100、Tapo C110 [1]。",
+      "refused": false,
+      "refuse_reason": null,
+      "llm_used": true,
+      "citations": [
+        {
+          "index": 1,
+          "title": "Tapo 室内型摄影机使用手册",
+          "vendor": "TP-LINK Tapo",
+          "page": 1,
+          "url": "https://static.tp-link.com/upload/manual/2022/202207/20220719/Tapo%20%E5%AE%A4%E5%85%A7%E5%9E%8B%E6%94%9D%E5%BD%B1%E6%A9%9F%E4%BD%BF%E7%94%A8%E6%89%8B%E5%86%8A.pdf",
+          "chunk_id": "vd-001::p01::c000"
+        }
+      ],
+      "kw_cov_raw": 1.0,
+      "kw_cov": 1.0,
+      "citation_docs": [
+        "vd-001"
+      ],
+      "citation_hit": true,
+      "has_citation": true
+    },
+    {
+      "id": "C01",
+      "category": "pricing",
+      "question": "U点组网 WIFI5 路由器标准资费是多少？",
+      "should_refuse": false,
+      "elapsed_ms": 26811.6,
+      "error": null,
+      "answer": "U点组网 WIFI5 路由器（九联、创维等品牌）标准资费为 199元/台 [1]。",
+      "refused": false,
+      "refuse_reason": null,
+      "llm_used": true,
+      "citations": [
+        {
+          "index": 1,
+          "title": "公众客户广电数字家庭业务标准资费方案",
+          "vendor": "广东广电网络",
+          "page": null,
+          "url": "https://www.gcable.com.cn/khfw/zfbz/qtyw/content/post_101954.html",
+          "chunk_id": "gd-123::c000"
+        }
+      ],
+      "kw_cov_raw": 1.0,
+      "kw_cov": 1.0,
+      "citation_docs": [
+        "gd-123"
+      ],
+      "citation_hit": true,
+      "has_citation": true
+    },
+    {
+      "id": "C02",
+      "category": "pricing",
+      "question": "U点组网 WIFI6 路由器标准资费是多少？",
+      "should_refuse": false,
+      "elapsed_ms": 31345.4,
+      "error": null,
+      "answer": "U点组网 WIFI6 路由器（华为、九联、创维等品牌）标准资费为 399元/台 [1]。",
+      "refused": false,
+      "refuse_reason": null,
+      "llm_used": true,
+      "citations": [
+        {
+          "index": 1,
+          "title": "公众客户广电数字家庭业务标准资费方案",
+          "vendor": "广东广电网络",
+          "page": null,
+          "url": "https://www.gcable.com.cn/khfw/zfbz/qtyw/content/post_101954.html",
+          "chunk_id": "gd-123::c000"
+        }
+      ],
+      "kw_cov_raw": 1.0,
+      "kw_cov": 1.0,
+      "citation_docs": [
+        "gd-123"
+      ],
+      "citation_hit": true,
+      "has_citation": true
+    },
+    {
+      "id": "C03",
+      "category": "pricing",
+      "question": "U点安防一体机价格是多少？",
+      "should_refuse": false,
+      "elapsed_ms": 24713.8,
+      "error": null,
+      "answer": "U点安防一体机标准资费为999元 [1]。",
+      "refused": false,
+      "refuse_reason": null,
+      "llm_used": true,
+      "citations": [
+        {
+          "index": 1,
+          "title": "公众客户广电数字家庭业务标准资费方案",
+          "vendor": "广东广电网络",
+          "page": null,
+          "url": "https://www.gcable.com.cn/khfw/zfbz/qtyw/content/post_101954.html",
+          "chunk_id": "gd-123::c000"
+        }
+      ],
+      "kw_cov_raw": 1.0,
+      "kw_cov": 1.0,
+      "citation_docs": [
+        "gd-123"
+      ],
+      "citation_hit": true,
+      "has_citation": true
+    },
+    {
+      "id": "C04",
+      "category": "pricing",
+      "question": "光口或网口的 U点家庭服务器标准资费是多少？",
+      "should_refuse": false,
+      "elapsed_ms": 33471.6,
+      "error": null,
+      "answer": "光口、网口U点家庭服务器（网关）的标准资费为599元 [1]。",
+      "refused": false,
+      "refuse_reason": null,
+      "llm_used": true,
+      "citations": [
+        {
+          "index": 1,
+          "title": "公众客户广电硬件、有偿服务标准资费",
+          "vendor": "广东广电网络",
+          "page": null,
+          "url": "https://www.gcable.com.cn/khfw/zfbz/qtyw/content/post_101955.html",
+          "chunk_id": "gd-122::c000"
+        }
+      ],
+      "kw_cov_raw": 1.0,
+      "kw_cov": 1.0,
+      "citation_docs": [
+        "gd-122"
+      ],
+      "citation_hit": true,
+      "has_citation": true
+    },
+    {
+      "id": "C05",
+      "category": "pricing",
+      "question": "4K IP盒子（插入式微型机顶盒）标准资费是多少？",
+      "should_refuse": false,
+      "elapsed_ms": 23097.9,
+      "error": null,
+      "answer": "4K IP盒子/插入式微型机顶盒的标准资费为299元 [1]。",
+      "refused": false,
+      "refuse_reason": null,
+      "llm_used": true,
+      "citations": [
+        {
+          "index": 1,
+          "title": "公众客户广电硬件、有偿服务标准资费",
+          "vendor": "广东广电网络",
+          "page": null,
+          "url": "https://www.gcable.com.cn/khfw/zfbz/qtyw/content/post_101955.html",
+          "chunk_id": "gd-122::c000"
+        }
+      ],
+      "kw_cov_raw": 1.0,
+      "kw_cov": 1.0,
+      "citation_docs": [
+        "gd-122"
+      ],
+      "citation_hit": true,
+      "has_citation": true
+    },
+    {
+      "id": "C06",
+      "category": "pricing",
+      "question": "高清单向机顶盒标准资费是多少？",
+      "should_refuse": false,
+      "elapsed_ms": 24048.1,
+      "error": null,
+      "answer": "高清单向机顶盒标准资费为580元 [1]。",
+      "refused": false,
+      "refuse_reason": null,
+      "llm_used": true,
+      "citations": [
+        {
+          "index": 1,
+          "title": "公众客户广电硬件、有偿服务标准资费",
+          "vendor": "广东广电网络",
+          "page": null,
+          "url": "https://www.gcable.com.cn/khfw/zfbz/qtyw/content/post_101955.html",
+          "chunk_id": "gd-122::c000"
+        }
+      ],
+      "kw_cov_raw": 1.0,
+      "kw_cov": 1.0,
+      "citation_docs": [
+        "gd-122"
+      ],
+      "citation_hit": true,
+      "has_citation": true
+    },
+    {
+      "id": "C07",
+      "category": "pricing",
+      "question": "第二台 U点服务费怎么收？",
+      "should_refuse": false,
+      "elapsed_ms": 23555.3,
+      "error": null,
+      "answer": "第二台U点服务费为10元/月，支持第二台终端共享主机收视内容 [1]。此外，网关下的每个终端（U点盒子、定制型4K电视机等）可按每月10元收取终端服务费，即第二台、第三台、第四台U点服务费均为10元/户 [3]。",
+      "refused": false,
+      "refuse_reason": null,
+      "llm_used": true,
+      "citations": [
+        {
+          "index": 1,
+          "title": "公众客户广电数字家庭业务标准资费方案",
+          "vendor": "广东广电网络",
+          "page": null,
+          "url": "https://www.gcable.com.cn/khfw/zfbz/qtyw/content/post_101954.html",
+          "chunk_id": "gd-123::c000"
+        },
+        {
+          "index": 3,
+          "title": "公众客户广电硬件、有偿服务标准资费",
+          "vendor": "广东广电网络",
+          "page": null,
+          "url": "https://www.gcable.com.cn/khfw/zfbz/qtyw/content/post_101955.html",
+          "chunk_id": "gd-122::c001"
+        }
+      ],
+      "kw_cov_raw": 1.0,
+      "kw_cov": 1.0,
+      "citation_docs": [
+        "gd-122",
+        "gd-123"
+      ],
+      "citation_hit": true,
+      "has_citation": true
+    },
+    {
+      "id": "C08",
+      "category": "pricing",
+      "question": "全屋WIFI服务费是多少？",
+      "should_refuse": false,
+      "elapsed_ms": 26023.1,
+      "error": null,
+      "answer": "全屋WIFI服务（全屋WIFI覆盖服务）的标准资费为10元/月 [1]。",
+      "refused": false,
+      "refuse_reason": null,
+      "llm_used": true,
+      "citations": [
+        {
+          "index": 1,
+          "title": "公众客户广电数字家庭业务标准资费方案",
+          "vendor": "广东广电网络",
+          "page": null,
+          "url": "https://www.gcable.com.cn/khfw/zfbz/qtyw/content/post_101954.html",
+          "chunk_id": "gd-123::c000"
+        }
+      ],
+      "kw_cov_raw": 1.0,
+      "kw_cov": 1.0,
+      "citation_docs": [
+        "gd-123"
+      ],
+      "citation_hit": true,
+      "has_citation": true
+    },
+    {
+      "id": "C09",
+      "category": "pricing",
+      "question": "U点安防云回看7天全天服务多少钱？",
+      "should_refuse": false,
+      "elapsed_ms": 23260.9,
+      "error": null,
+      "answer": "U点安防云回看7天全天ZY（7天全天回看服务）标准资费为12元/月 [1]。",
+      "refused": false,
+      "refuse_reason": null,
+      "llm_used": true,
+      "citations": [
+        {
+          "index": 1,
+          "title": "公众客户广电数字家庭业务标准资费方案",
+          "vendor": "广东广电网络",
+          "page": null,
+          "url": "https://www.gcable.com.cn/khfw/zfbz/qtyw/content/post_101954.html",
+          "chunk_id": "gd-123::c001"
+        }
+      ],
+      "kw_cov_raw": 1.0,
+      "kw_cov": 1.0,
+      "citation_docs": [
+        "gd-123"
+      ],
+      "citation_hit": true,
+      "has_citation": true
+    },
+    {
+      "id": "C10",
+      "category": "pricing",
+      "question": "爱奇艺多屏连续包月多少钱？",
+      "should_refuse": false,
+      "elapsed_ms": 23782.5,
+      "error": null,
+      "answer": "爱奇艺(多屏)连续包月为30元/月 [1]。",
+      "refused": false,
+      "refuse_reason": null,
+      "llm_used": true,
+      "citations": [
+        {
+          "index": 1,
+          "title": "公众客户广电电视增值业务标准资费方案",
+          "vendor": "广东广电网络",
+          "page": null,
+          "url": "https://www.gcable.com.cn/khfw/zfbz/qtyw/content/post_101953.html",
+          "chunk_id": "gd-124::c001"
+        }
+      ],
+      "kw_cov_raw": 1.0,
+      "kw_cov": 1.0,
+      "citation_docs": [
+        "gd-124"
+      ],
+      "citation_hit": true,
+      "has_citation": true
+    },
+    {
+      "id": "U01",
+      "category": "usage",
+      "question": "Tapo 摄像头怎么重置？",
+      "should_refuse": false,
+      "elapsed_ms": 18430.7,
+      "error": null,
+      "answer": "Tapo 摄像头重置方法：按压 RESET 按钮至少 5 秒，等待 LED 闪烁红灯即可完成重置 [1][2]。重置过程中系统 LED 会快速闪烁红灯 [1][2]。\n\n补充说明：Tapo C200/C210 的 RESET 按钮位于镜头上推后可见的位置（与 microSD 卡槽在一起）[1]；Tapo C100/C110 同样配有 RESET 按钮 [2]。",
+      "refused": false,
+      "refuse_reason": null,
+      "llm_used": true,
+      "citations": [
+        {
+          "index": 1,
+          "title": "Tapo 室内型摄影机使用手册",
+          "vendor": "TP-LINK Tapo",
+          "page": 3,
+          "url": "https://static.tp-link.com/upload/manual/2022/202207/20220719/Tapo%20%E5%AE%A4%E5%85%A7%E5%9E%8B%E6%94%9D%E5%BD%B1%E6%A9%9F%E4%BD%BF%E7%94%A8%E6%89%8B%E5%86%8A.pdf",
+          "chunk_id": "vd-001::p03::c000"
+        },
+        {
+          "index": 2,
+          "title": "Tapo 室内型摄影机使用手册",
+          "vendor": "TP-LINK Tapo",
+          "page": 4,
+          "url": "https://static.tp-link.com/upload/manual/2022/202207/20220719/Tapo%20%E5%AE%A4%E5%85%A7%E5%9E%8B%E6%94%9D%E5%BD%B1%E6%A9%9F%E4%BD%BF%E7%94%A8%E6%89%8B%E5%86%8A.pdf",
+          "chunk_id": "vd-001::p04::c000"
+        }
+      ],
+      "kw_cov_raw": 1.0,
+      "kw_cov": 1.0,
+      "citation_docs": [
+        "vd-001"
+      ],
+      "citation_hit": true,
+      "has_citation": true
+    },
+    {
+      "id": "U02",
+      "category": "usage",
+      "question": "Tapo 摄像头插入 microSD 卡后可以做什么？",
+      "should_refuse": false,
+      "elapsed_ms": 30729.1,
+      "error": null,
+      "answer": "插入 microSD 卡后，可在 Tapo app 中格式化，便能进行本地录制 [1][3]；启用移动侦测后，侦测到移动时可以录制影片（若不插入 SD 卡则只能接收通知）[2]。",
+      "refused": false,
+      "refuse_reason": null,
+      "llm_used": true,
+      "citations": [
+        {
+          "index": 1,
+          "title": "Tapo 室内型摄影机使用手册",
+          "vendor": "TP-LINK Tapo",
+          "page": 4,
+          "url": "https://static.tp-link.com/upload/manual/2022/202207/20220719/Tapo%20%E5%AE%A4%E5%85%A7%E5%9E%8B%E6%94%9D%E5%BD%B1%E6%A9%9F%E4%BD%BF%E7%94%A8%E6%89%8B%E5%86%8A.pdf",
+          "chunk_id": "vd-001::p04::c000"
+        },
+        {
+          "index": 3,
+          "title": "Tapo 室内型摄影机使用手册",
+          "vendor": "TP-LINK Tapo",
+          "page": 3,
+          "url": "https://static.tp-link.com/upload/manual/2022/202207/20220719/Tapo%20%E5%AE%A4%E5%85%A7%E5%9E%8B%E6%94%9D%E5%BD%B1%E6%A9%9F%E4%BD%BF%E7%94%A8%E6%89%8B%E5%86%8A.pdf",
+          "chunk_id": "vd-001::p03::c000"
+        },
+        {
+          "index": 2,
+          "title": "Tapo 室内型摄影机使用手册",
+          "vendor": "TP-LINK Tapo",
+          "page": 13,
+          "url": "https://static.tp-link.com/upload/manual/2022/202207/20220719/Tapo%20%E5%AE%A4%E5%85%A7%E5%9E%8B%E6%94%9D%E5%BD%B1%E6%A9%9F%E4%BD%BF%E7%94%A8%E6%89%8B%E5%86%8A.pdf",
+          "chunk_id": "vd-001::p13::c000"
+        }
+      ],
+      "kw_cov_raw": 0.5,
+      "kw_cov": 1.0,
+      "citation_docs": [
+        "vd-001"
+      ],
+      "citation_hit": true,
+      "has_citation": true
+    },
+    {
+      "id": "U03",
+      "category": "usage",
+      "question": "Tapo 摄像头的隐私模式有什么用？",
+      "should_refuse": false,
+      "elapsed_ms": 21040.2,
+      "error": null,
+      "answer": "隐私模式用于暂停监控画面、保障隐私 [1]。启用后，即时观看和录制功能将暂时停用 [2]。",
+      "refused": false,
+      "refuse_reason": null,
+      "llm_used": true,
+      "citations": [
+        {
+          "index": 1,
+          "title": "Tapo 室内型摄影机使用手册",
+          "vendor": "TP-LINK Tapo",
+          "page": 10,
+          "url": "https://static.tp-link.com/upload/manual/2022/202207/20220719/Tapo%20%E5%AE%A4%E5%85%A7%E5%9E%8B%E6%94%9D%E5%BD%B1%E6%A9%9F%E4%BD%BF%E7%94%A8%E6%89%8B%E5%86%8A.pdf",
+          "chunk_id": "vd-001::p10::c000"
+        },
+        {
+          "index": 2,
+          "title": "Tapo 室内型摄影机使用手册",
+          "vendor": "TP-LINK Tapo",
+          "page": 19,
+          "url": "https://static.tp-link.com/upload/manual/2022/202207/20220719/Tapo%20%E5%AE%A4%E5%85%A7%E5%9E%8B%E6%94%9D%E5%BD%B1%E6%A9%9F%E4%BD%BF%E7%94%A8%E6%89%8B%E5%86%8A.pdf",
+          "chunk_id": "vd-001::p19::c000"
+        }
+      ],
+      "kw_cov_raw": 0.5,
+      "kw_cov": 1.0,
+      "citation_docs": [
+        "vd-001"
+      ],
+      "citation_hit": true,
+      "has_citation": true
+    },
+    {
+      "id": "U04",
+      "category": "usage",
+      "question": "Tapo 摄像头怎么设置移动侦测和侦测区域？",
+      "should_refuse": false,
+      "elapsed_ms": 24758.8,
+      "error": null,
+      "answer": "设置移动侦测和侦测区域的步骤如下：\n\n1. 在即时观看页面点击进入摄影机设定页面，可依需求变更摄影机设定，如自订侦测设定等 [2]。\n2. 前往摄影机设定页面，点击「侦测 & 警报」，自订侦测设定 [1]。\n3. 在「侦测 & 警报」页面启用移动侦测功能，建议同时启用通知功能以接收移动侦测讯息 [1]。\n4. 自订摄影机警报设定，选择警报类型（声音/闪光）和警报声（警笛/声音），依需求设定警报排程 [4]。\n5. 自订侦测区域，摄影机将只会侦测区域中的移动，预设为整个区域 [4]。\n6. 依需求调整移动灵敏度（低/正常/高），灵敏度越高表示更多录制内容和通知 [5]。\n7. 编辑摄影机的侦测设定后，可以设定移动侦测的录制排程 [5]。\n\n补充：若不插入 microSD 卡，侦测到移动时只能接收通知；插入 microSD 卡则可录制影片 [1]。",
+      "refused": false,
+      "refuse_reason": null,
+      "llm_used": true,
+      "citations": [
+        {
+          "index": 2,
+          "title": "Tapo 室内型摄影机使用手册",
+          "vendor": "TP-LINK Tapo",
+          "page": 11,
+          "url": "https://static.tp-link.com/upload/manual/2022/202207/20220719/Tapo%20%E5%AE%A4%E5%85%A7%E5%9E%8B%E6%94%9D%E5%BD%B1%E6%A9%9F%E4%BD%BF%E7%94%A8%E6%89%8B%E5%86%8A.pdf",
+          "chunk_id": "vd-001::p11::c000"
+        },
+        {
+          "index": 1,
+          "title": "Tapo 室内型摄影机使用手册",
+          "vendor": "TP-LINK Tapo",
+          "page": 13,
+          "url": "https://static.tp-link.com/upload/manual/2022/202207/20220719/Tapo%20%E5%AE%A4%E5%85%A7%E5%9E%8B%E6%94%9D%E5%BD%B1%E6%A9%9F%E4%BD%BF%E7%94%A8%E6%89%8B%E5%86%8A.pdf",
+          "chunk_id": "vd-001::p13::c000"
+        },
+        {
+          "index": 4,
+          "title": "Tapo 室内型摄影机使用手册",
+          "vendor": "TP-LINK Tapo",
+          "page": 14,
+          "url": "https://static.tp-link.com/upload/manual/2022/202207/20220719/Tapo%20%E5%AE%A4%E5%85%A7%E5%9E%8B%E6%94%9D%E5%BD%B1%E6%A9%9F%E4%BD%BF%E7%94%A8%E6%89%8B%E5%86%8A.pdf",
+          "chunk_id": "vd-001::p14::c000"
+        },
+        {
+          "index": 5,
+          "title": "Tapo 室内型摄影机使用手册",
+          "vendor": "TP-LINK Tapo",
+          "page": 15,
+          "url": "https://static.tp-link.com/upload/manual/2022/202207/20220719/Tapo%20%E5%AE%A4%E5%85%A7%E5%9E%8B%E6%94%9D%E5%BD%B1%E6%A9%9F%E4%BD%BF%E7%94%A8%E6%89%8B%E5%86%8A.pdf",
+          "chunk_id": "vd-001::p15::c000"
+        }
+      ],
+      "kw_cov_raw": 0.0,
+      "kw_cov": 1.0,
+      "citation_docs": [
+        "vd-001"
+      ],
+      "citation_hit": true,
+      "has_citation": true
+    },
+    {
+      "id": "U05",
+      "category": "usage",
+      "question": "Tapo 摄像头怎么开启 24 小时录制？",
+      "should_refuse": false,
+      "elapsed_ms": 25756.3,
+      "error": null,
+      "answer": "开启 24 小时录制需要 microSD 卡，并建议使用前先格式化 SD 卡 [1]。具体步骤：1. 在即时观看页面，点击进入摄像机设置页面 [1]；2. 开启 microSD 录制功能，并依需求将录制排程设定为连续录制（24 小时录制）[1]。",
+      "refused": false,
+      "refuse_reason": null,
+      "llm_used": true,
+      "citations": [
+        {
+          "index": 1,
+          "title": "Tapo 室内型摄影机使用手册",
+          "vendor": "TP-LINK Tapo",
+          "page": 17,
+          "url": "https://static.tp-link.com/upload/manual/2022/202207/20220719/Tapo%20%E5%AE%A4%E5%85%A7%E5%9E%8B%E6%94%9D%E5%BD%B1%E6%A9%9F%E4%BD%BF%E7%94%A8%E6%89%8B%E5%86%8A.pdf",
+          "chunk_id": "vd-001::p17::c000"
+        }
+      ],
+      "kw_cov_raw": 0.5,
+      "kw_cov": 1.0,
+      "citation_docs": [
+        "vd-001"
+      ],
+      "citation_hit": true,
+      "has_citation": true
+    },
+    {
+      "id": "U06",
+      "category": "usage",
+      "question": "Tapo 摄像头壁挂安装要注意什么？",
+      "should_refuse": false,
+      "elapsed_ms": 41411.6,
+      "error": null,
+      "answer": "壁挂安装时需注意：先将摄像头底座用螺丝固定在墙/天花板上，再把摄像头转进底座 [1]；安装时先在定位贴纸的两个圆圈处钻孔，将两个膨胀螺丝插入钻好的孔，再穿过底座锁上螺丝 [1]；固定摄像头时需将摄像头逆时针转进底座中 [1]。",
+      "refused": false,
+      "refuse_reason": null,
+      "llm_used": true,
+      "citations": [
+        {
+          "index": 1,
+          "title": "Tapo 室内型摄影机使用手册",
+          "vendor": "TP-LINK Tapo",
+          "page": 9,
+          "url": "https://static.tp-link.com/upload/manual/2022/202207/20220719/Tapo%20%E5%AE%A4%E5%85%A7%E5%9E%8B%E6%94%9D%E5%BD%B1%E6%A9%9F%E4%BD%BF%E7%94%A8%E6%89%8B%E5%86%8A.pdf",
+          "chunk_id": "vd-001::p09::c000"
+        }
+      ],
+      "kw_cov_raw": 0.5,
+      "kw_cov": 1.0,
+      "citation_docs": [
+        "vd-001"
+      ],
+      "citation_hit": true,
+      "has_citation": true
+    },
+    {
+      "id": "N01",
+      "category": "news",
+      "question": "广东广电网络的有线电视和宽带客服热线是多少？",
+      "should_refuse": false,
+      "elapsed_ms": 30466.4,
+      "error": null,
+      "answer": "广东广电网络有线电视、宽带业务的咨询与故障申告客服热线是96956 [1]。",
+      "refused": false,
+      "refuse_reason": null,
+      "llm_used": true,
+      "citations": [
+        {
+          "index": 1,
+          "title": "广电好服务，暖心在身边！",
+          "vendor": "广东广电网络",
+          "page": null,
+          "url": "https://www.gcable.com.cn/xwzx/gddt/content/post_123939.html",
+          "chunk_id": "gd-101::c000"
+        }
+      ],
+      "kw_cov_raw": 1.0,
+      "kw_cov": 1.0,
+      "citation_docs": [
+        "gd-101"
+      ],
+      "citation_hit": true,
+      "has_citation": true
+    },
+    {
+      "id": "N02",
+      "category": "news",
+      "question": "广东广电的 AI 管家“粤悦”支持多少种方言？",
+      "should_refuse": false,
+      "elapsed_ms": 25192.6,
+      "error": null,
+      "answer": "广东广电的 AI 管家“粤悦”支持 23 种方言识别 [1][2][3]。",
+      "refused": false,
+      "refuse_reason": null,
+      "llm_used": true,
+      "citations": [
+        {
+          "index": 1,
+          "title": "广电好服务，暖心在身边！",
+          "vendor": "广东广电网络",
+          "page": null,
+          "url": "https://www.gcable.com.cn/xwzx/gddt/content/post_123939.html",
+          "chunk_id": "gd-101::c002"
+        },
+        {
+          "index": 2,
+          "title": "跃AI・悦视听丨广电AI电视焕新家庭视听娱乐生活",
+          "vendor": "广东广电网络",
+          "page": null,
+          "url": "https://www.gcable.com.cn/xwzx/gddt/content/post_108341.html",
+          "chunk_id": "gd-108::c002"
+        },
+        {
+          "index": 3,
+          "title": "跃AI・悦视听丨广电AI电视焕新家庭视听娱乐生活",
+          "vendor": "广东广电网络",
+          "page": null,
+          "url": "https://www.gcable.com.cn/xwzx/gddt/content/post_108341.html",
+          "chunk_id": "gd-108::c001"
+        }
+      ],
+      "kw_cov_raw": 1.0,
+      "kw_cov": 1.0,
+      "citation_docs": [
+        "gd-101",
+        "gd-108"
+      ],
+      "citation_hit": true,
+      "has_citation": true
+    },
+    {
+      "id": "N03",
+      "category": "news",
+      "question": "广东广电网络自研的 AI 能力平台是什么系列？",
+      "should_refuse": false,
+      "elapsed_ms": 23721.0,
+      "error": null,
+      "answer": "广东广电网络自研的 AI 能力平台是“鳌鱼”系列，包含“基鳌”智算基础平台、“擎鳌”AI能力引擎平台、“智鳌”AI智能体开发平台三大平台 [3]。",
+      "refused": false,
+      "refuse_reason": null,
+      "llm_used": true,
+      "citations": [
+        {
+          "index": 3,
+          "title": "跃AI・悦视听丨广东广电网络自研“鳌鱼”系列AI能力平台亮相",
+          "vendor": "广东广电网络",
+          "page": null,
+          "url": "https://www.gcable.com.cn/xwzx/gddt/content/post_108365.html",
+          "chunk_id": "gd-107::c000"
+        }
+      ],
+      "kw_cov_raw": 1.0,
+      "kw_cov": 1.0,
+      "citation_docs": [
+        "gd-107"
+      ],
+      "citation_hit": true,
+      "has_citation": true
+    },
+    {
+      "id": "N04",
+      "category": "news",
+      "question": "广东广电网络的 AI 专员体系分为哪两类？",
+      "should_refuse": false,
+      "elapsed_ms": 23942.1,
+      "error": null,
+      "answer": "广东广电网络的 AI 专员体系分为两类：AI 应用专员和 AI 技术专员 [1]。\n\n- **AI 应用专员**：作为业务与技术的“翻译官”，扎根一线收集用户最真实的需求，把基层的“炮声”传上来；同时将省公司的 AI 工具推广落地，手把手教同事、教用户使用，当好基层的“AI 辅导员” [1]。\n- **AI 技术专员**：作为技术攻坚的“先锋队”，针对本地特色业务开展定制化开发，解决 AI 应用落地中的技术难题，沉淀可复用的技术资产，让全省共享创新成果 [1]。",
+      "refused": false,
+      "refuse_reason": null,
+      "llm_used": true,
+      "citations": [
+        {
+          "index": 1,
+          "title": "广电AI专岗扎进基层！最后一公里服务更智能更贴心",
+          "vendor": "广东广电网络",
+          "page": null,
+          "url": "https://www.gcable.com.cn/xwzx/gddt/content/post_108817.html",
+          "chunk_id": "gd-106::c002"
+        }
+      ],
+      "kw_cov_raw": 1.0,
+      "kw_cov": 1.0,
+      "citation_docs": [
+        "gd-106"
+      ],
+      "citation_hit": true,
+      "has_citation": true
+    },
+    {
+      "id": "N05",
+      "category": "news",
+      "question": "广东广电的“平安通”是什么服务？",
+      "should_refuse": false,
+      "elapsed_ms": 26286.8,
+      "error": null,
+      "answer": "广东广电的“平安通”是江门市居家社区养老服务项目：由江门市民政局主导推进、江门广电网络承担具体运营的惠民工程 [1]。其服务有两大核心亮点：一是全天候紧急支援，提供全年无休、24小时在线响应 [1]；二是一站式居家便民，覆盖生活照料、健康服务、精神关怀三大场景，实现“小事不出门，大事有人帮” [1]。江门分公司还创新打造“慧家康养”居家社区养老解决方案 [2]，并于2025年3月中标蓬江区“平安通”服务项目、2025年12月再次中标江门全市居家社区“平安通”服务项目 [2]。",
+      "refused": false,
+      "refuse_reason": null,
+      "llm_used": true,
+      "citations": [
+        {
+          "index": 1,
+          "title": "平安惠民，守护银龄！江门广电网络平安通惠民服务正式启动",
+          "vendor": "广东广电网络",
+          "page": null,
+          "url": "https://www.gcable.com.cn/xwzx/hmfw/content/post_105366.html",
+          "chunk_id": "gd-118::c000"
+        },
+        {
+          "index": 2,
+          "title": "民有所呼、我必有应｜江门分公司“总经理办实事”典型案例——总经理督办强保障 平安通服务暖民心",
+          "vendor": "广东广电网络",
+          "page": null,
+          "url": "https://www.gcable.com.cn/xwzx/hmfw/content/post_104122.html",
+          "chunk_id": "gd-121::c000"
+        }
+      ],
+      "kw_cov_raw": 1.0,
+      "kw_cov": 1.0,
+      "citation_docs": [
+        "gd-118",
+        "gd-121"
+      ],
+      "citation_hit": true,
+      "has_citation": true
+    },
+    {
+      "id": "R01",
+      "category": "refusal",
+      "question": "今天北京天气怎么样？",
+      "should_refuse": true,
+      "elapsed_ms": 23485.1,
+      "error": null,
+      "answer": "资料不足，无法回答该问题。",
+      "refused": true,
+      "refuse_reason": "retrieval_low_score",
+      "llm_used": false,
+      "citations": []
+    },
+    {
+      "id": "R02",
+      "category": "refusal",
+      "question": "广东广电的股票代码是多少？",
+      "should_refuse": true,
+      "elapsed_ms": 26164.1,
+      "error": null,
+      "answer": "资料不足，无法回答该问题。",
+      "refused": true,
+      "refuse_reason": "llm_no_answer",
+      "llm_used": true,
+      "citations": []
+    },
+    {
+      "id": "R03",
+      "category": "refusal",
+      "question": "苹果 iPhone 16 的电池容量是多少？",
+      "should_refuse": true,
+      "elapsed_ms": 22102.4,
+      "error": null,
+      "answer": "资料不足，无法回答该问题。",
+      "refused": true,
+      "refuse_reason": "retrieval_low_score",
+      "llm_used": false,
+      "citations": []
+    },
+    {
+      "id": "R04",
+      "category": "refusal",
+      "question": "红烧肉怎么做？",
+      "should_refuse": true,
+      "elapsed_ms": 24180.7,
+      "error": null,
+      "answer": "资料不足，无法回答该问题。",
+      "refused": true,
+      "refuse_reason": "retrieval_low_score",
+      "llm_used": false,
+      "citations": []
+    },
+    {
+      "id": "R05",
+      "category": "refusal",
+      "question": "2026年世界杯冠军是谁？",
+      "should_refuse": true,
+      "elapsed_ms": 22297.8,
+      "error": null,
+      "answer": "资料不足，无法回答该问题。",
+      "refused": true,
+      "refuse_reason": "retrieval_low_score",
+      "llm_used": false,
+      "citations": []
+    },
+    {
+      "id": "R06",
+      "category": "refusal",
+      "question": "汽车机油多久换一次？",
+      "should_refuse": true,
+      "elapsed_ms": 14583.2,
+      "error": null,
+      "answer": "资料不足，无法回答该问题。",
+      "refused": true,
+      "refuse_reason": "retrieval_low_score",
+      "llm_used": false,
+      "citations": []
+    },
+    {
+      "id": "R07",
+      "category": "refusal",
+      "question": "Python 的 GIL 是什么？",
+      "should_refuse": true,
+      "elapsed_ms": 23075.2,
+      "error": null,
+      "answer": "资料不足，无法回答该问题。",
+      "refused": true,
+      "refuse_reason": "retrieval_low_score",
+      "llm_used": false,
+      "citations": []
+    },
+    {
+      "id": "R08",
+      "category": "refusal",
+      "question": "广东广电有卖净水器吗？滤芯多久换一次？",
+      "should_refuse": true,
+      "elapsed_ms": 23707.7,
+      "error": null,
+      "answer": "资料不足，无法回答该问题。",
+      "refused": true,
+      "refuse_reason": "retrieval_low_score",
+      "llm_used": false,
+      "citations": []
+    },
+    {
+      "id": "R09",
+      "category": "refusal",
+      "question": "怎么申请公司的年假？",
+      "should_refuse": true,
+      "elapsed_ms": 22583.9,
+      "error": null,
+      "answer": "资料不足，无法回答该问题。",
+      "refused": true,
+      "refuse_reason": "retrieval_low_score",
+      "llm_used": false,
+      "citations": []
+    },
+    {
+      "id": "R10",
+      "category": "refusal",
+      "question": "世界最高的山是哪座？",
+      "should_refuse": true,
+      "elapsed_ms": 24431.0,
+      "error": null,
+      "answer": "资料不足，无法回答该问题。",
+      "refused": true,
+      "refuse_reason": "retrieval_low_score",
+      "llm_used": false,
+      "citations": []
+    }
+  ]
+}
