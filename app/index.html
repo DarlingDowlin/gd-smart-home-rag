@@ -1,0 +1,532 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>智慧家庭问答 · 广东广电 RAG</title>
+<style>
+  :root{
+    --paper:#EDEBE6; --sheet:#F4F2ED; --ink:#141414; --muted:#6D6A63;
+    --cobalt:#1F3FB0; --rule:rgba(20,20,20,.9); --soft:rgba(20,20,20,.16);
+    --ease:cubic-bezier(.2,.8,.2,1);
+    --serif:"Newsreader","Georgia","Noto Serif SC","Songti SC","SimSun",serif;
+    --sans:"Inter Tight","Noto Sans JP","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--paper); color:var(--ink); font-family:var(--sans);
+    -webkit-font-smoothing:antialiased; user-select:none;
+    min-height:100vh; overflow-x:hidden;
+  }
+  ::selection{background:var(--cobalt); color:#fff}
+
+  /* paper grain overlay */
+  .grain{
+    position:fixed; inset:0; z-index:50; pointer-events:none;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .42 0 0 0 0 .38 0 0 0 .22 0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E");
+    background-size:220px 220px;
+    mix-blend-mode:multiply; opacity:.55;
+  }
+
+  .lbl{font-family:var(--sans); font-size:10.5px; font-weight:600; line-height:1;
+       letter-spacing:.09em; text-transform:uppercase; color:var(--ink)}
+  .box{display:inline-flex; align-items:center; height:21px; padding:0 8px;
+       border:1px solid var(--rule); white-space:nowrap}
+  .hidden{display:none !important}
+
+  /* top bar */
+  .topbar{
+    position:relative; z-index:10; height:84px; padding:0 32px;
+    display:grid; grid-template-columns:1fr auto 1fr; align-items:center;
+  }
+  .tb-left{justify-self:start}
+  .tb-right{justify-self:end; color:var(--muted); text-align:right; max-width:46vw;
+            white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+  .logo{text-align:center}
+  .logo-zh{font-family:var(--serif); font-weight:700; font-size:22px; line-height:1.1;
+           letter-spacing:.04em; color:var(--cobalt); white-space:nowrap}
+  .logo-en{font-size:9px; font-weight:600; letter-spacing:.34em; color:var(--cobalt);
+           margin-top:5px; padding-left:.34em}
+
+  main{max-width:1100px; margin:0 auto; padding:0 32px 90px}
+
+  /* hero */
+  .hero{padding-top:4vh; text-align:center}
+  .kicker{color:var(--cobalt); margin-bottom:24px}
+  .hero-mask{overflow:hidden; margin:0; padding:6px 0}
+  .hero-title{
+    display:inline-block; font-family:var(--serif); font-weight:400;
+    font-size:clamp(44px,7vw,90px); line-height:1.05; letter-spacing:-.02em;
+    transform:translateY(110%);
+    animation:rise 900ms var(--ease) 80ms forwards;
+  }
+  .hero-title em{font-style:italic; color:var(--cobalt)}
+  .hero-sub{margin:16px 0 0; color:var(--muted); font-size:14px; letter-spacing:.05em}
+  @keyframes rise{to{transform:translateY(0)}}
+
+  /* ask area */
+  .ask-card{margin-top:4.5vh}
+  .ask-row{
+    display:flex; align-items:flex-end; gap:14px;
+    border-bottom:1.5px solid var(--ink); padding-bottom:10px;
+    transition:border-color .4s var(--ease);
+  }
+  .ask-row:focus-within{border-color:var(--cobalt)}
+  #q{
+    flex:1; width:100%; min-height:1.4em; border:0; outline:none; resize:none;
+    background:transparent; color:var(--ink); padding:6px 2px;
+    font-family:var(--serif); font-size:clamp(22px,3vw,34px); line-height:1.35;
+    user-select:text;
+  }
+  #q::placeholder{color:rgba(20,20,20,.34); font-style:italic}
+
+  .btn-box{
+    display:inline-flex; align-items:center; justify-content:center; gap:6px;
+    height:44px; padding:0 18px; border:1px solid var(--rule); background:transparent;
+    color:var(--ink); cursor:pointer; white-space:nowrap;
+    font-family:var(--sans); font-size:11px; font-weight:600; letter-spacing:.09em;
+    transition:background .35s var(--ease), color .35s var(--ease), border-color .35s var(--ease);
+  }
+  .btn-box:hover{background:var(--cobalt); color:#fff; border-color:var(--cobalt)}
+  .ask-btn .ask-sub{color:var(--cobalt)}
+  .ask-btn:hover .ask-sub{color:#fff}
+  .ask-btn:disabled{opacity:.5; cursor:wait}
+
+  .toolbar{display:flex; align-items:center; justify-content:space-between; gap:16px;
+           margin-top:22px; flex-wrap:wrap}
+  .tabs{position:relative; display:inline-flex}
+  .tab{
+    position:relative; z-index:2; height:23px; padding:0 11px; margin-left:-1px;
+    border:1px solid var(--rule); background:transparent; color:var(--ink);
+    cursor:pointer; white-space:nowrap; transition:color .45s var(--ease);
+  }
+  .tab.active{color:#fff}
+  .indicator{
+    position:absolute; z-index:1; top:0; left:0; height:23px; width:0;
+    background:var(--cobalt);
+    transition:transform .6s var(--ease), width .6s var(--ease);
+  }
+  .topk{display:flex; align-items:center; gap:8px; color:var(--muted); white-space:nowrap}
+  .topk select{
+    border:0; border-bottom:1px solid var(--rule); background:transparent; color:var(--ink);
+    font-family:var(--sans); font-size:11px; font-weight:600; letter-spacing:.06em;
+    padding:2px 4px; outline:none; cursor:pointer;
+  }
+
+  .examples{display:flex; flex-wrap:wrap; gap:8px; margin-top:18px}
+  .ex{
+    height:27px; padding:0 12px; border:1px solid var(--soft); background:transparent;
+    color:var(--ink); cursor:pointer; white-space:nowrap;
+    font-family:var(--sans); font-size:11px; letter-spacing:.04em;
+    transition:border-color .3s var(--ease), color .3s var(--ease);
+  }
+  .ex:hover{border-color:var(--cobalt); color:var(--cobalt)}
+
+  /* result sheet */
+  .result{margin-top:42px; overflow:hidden}
+  .result-inner{
+    background:var(--sheet); border:1px solid var(--soft); padding:30px 32px;
+    box-shadow:0 26px 60px -38px rgba(20,20,20,.4);
+  }
+  .qhead{display:flex; gap:14px; align-items:baseline; border-bottom:1px solid var(--soft);
+         padding-bottom:10px}
+  .qlabel{color:var(--cobalt); white-space:nowrap}
+  .qmask{overflow:hidden}
+  .qtext{
+    font-family:var(--serif); font-size:24px; line-height:1.25; letter-spacing:-.005em;
+    animation:slideUp .65s var(--ease) both;
+  }
+  @keyframes slideUp{from{transform:translateY(110%)}to{transform:translateY(0)}}
+  .badges{display:flex; flex-wrap:wrap; gap:8px; margin-top:14px}
+  .badge{
+    display:inline-flex; align-items:center; height:21px; padding:0 8px;
+    border:1px solid var(--soft); color:var(--muted);
+    font-family:var(--sans); font-size:10px; font-weight:600; letter-spacing:.07em;
+    text-transform:uppercase; white-space:nowrap;
+  }
+  .badge.ok{color:var(--cobalt); border-color:rgba(31,63,176,.45)}
+  .badge.warn{color:#8a5a1a; border-color:rgba(138,90,26,.35)}
+  .badge.bad{color:#9a2b1c; border-color:rgba(154,43,28,.4)}
+
+  .answer-wrap{overflow:hidden; margin-top:20px}
+  .answer{
+    font-family:var(--serif); font-size:18px; line-height:1.78; letter-spacing:.002em;
+    white-space:pre-wrap; word-break:break-word;
+    animation:unmask .65s var(--ease) both;
+  }
+  @keyframes unmask{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0 0 0 0)}}
+  .answer strong{font-weight:700}
+  .answer .cite{color:var(--cobalt); font-family:var(--sans); font-size:.74em;
+                font-weight:600; letter-spacing:.04em}
+  .loading{font-family:var(--sans); font-size:12px; letter-spacing:.05em; color:var(--muted)}
+  .err{font-family:var(--sans); font-size:12px; color:#9a2b1c; letter-spacing:.02em}
+
+  .cite-list{margin-top:20px; border-top:1px solid var(--soft); padding-top:4px}
+  .cite-item{
+    display:flex; gap:12px; align-items:baseline; padding:9px 0;
+    border-bottom:1px dashed var(--soft); text-decoration:none; color:var(--ink);
+  }
+  .cite-num{font-family:var(--sans); font-size:11px; font-weight:600; color:var(--cobalt);
+            letter-spacing:.06em; white-space:nowrap}
+  .cite-main{font-family:var(--serif); font-size:16px; line-height:1.4}
+  .cite-meta{font-family:var(--sans); font-size:10px; color:var(--muted);
+             letter-spacing:.07em; text-transform:uppercase; margin-left:8px; white-space:nowrap}
+  .cite-item:hover .cite-main{color:var(--cobalt)}
+
+  .sources{margin-top:20px; border-top:1px solid var(--soft); padding-top:12px}
+  .sources summary{
+    cursor:pointer; list-style:none; display:flex; align-items:center; gap:8px;
+  }
+  .sources summary::-webkit-details-marker{display:none}
+  .sources summary::before{
+    content:"+"; display:inline-block; width:11px; color:var(--cobalt); font-weight:700;
+  }
+  .sources[open] summary::before{content:"−"}
+  .hits{display:grid; gap:10px; margin-top:14px}
+  .hit{
+    border:1px solid var(--soft); padding:14px 16px; background:rgba(255,255,255,.24);
+    transition:transform .35s var(--ease), border-color .35s var(--ease);
+    transform-style:preserve-3d;
+  }
+  .hit:hover{border-color:rgba(31,63,176,.4);
+             transform:perspective(900px) rotateX(1.1deg) rotateY(-1.1deg) translateY(-2px)}
+  .hit-top{display:flex; justify-content:space-between; gap:10px; flex-wrap:wrap; align-items:center}
+  .hit-id{font-size:10px; color:var(--muted); letter-spacing:.05em}
+  .scores{display:flex; gap:5px; flex-wrap:wrap}
+  .scores span{
+    border:1px solid var(--soft); padding:2px 6px; font-size:10px; color:var(--muted);
+    letter-spacing:.04em; font-family:var(--sans);
+  }
+  .hit-title{font-family:var(--serif); font-size:18px; line-height:1.3; margin-top:8px}
+  .hit-meta{font-size:10px; color:var(--muted); letter-spacing:.07em; text-transform:uppercase;
+            margin-top:4px}
+  .hit-meta a{color:var(--cobalt); text-decoration:none}
+  .hit-text{font-size:13px; line-height:1.65; color:#2f2d29; margin-top:8px; white-space:pre-wrap;
+            word-break:break-word}
+
+  .foot{
+    position:fixed; left:0; right:0; bottom:0; z-index:20;
+    display:flex; justify-content:space-between; gap:16px;
+    padding:0 32px 26px; color:var(--muted);
+  }
+
+  /* custom cursor */
+  .cursor{
+    position:fixed; left:0; top:0; z-index:100; pointer-events:none; display:none;
+    will-change:transform;
+  }
+  .cursor-ring{
+    width:48px; height:48px; margin:-24px 0 0 -24px;
+    border:1.5px solid var(--ink); border-radius:50%;
+    position:relative; display:flex; align-items:center; justify-content:center;
+    background:transparent;
+    transition:transform .4s var(--ease), background .4s var(--ease), border-color .4s var(--ease);
+  }
+  .cursor .dot{
+    width:5px; height:5px; border-radius:50%; background:var(--ink);
+    transition:transform .35s var(--ease), opacity .35s var(--ease);
+  }
+  .cursor .cur-label{
+    position:absolute; inset:0; display:flex; align-items:center; justify-content:center;
+    text-align:center; font-family:var(--sans); font-size:9px; font-weight:600;
+    letter-spacing:.12em; line-height:1.3; color:#fff; text-transform:uppercase;
+    transform:scale(0); transition:transform .4s var(--ease);
+  }
+  .cursor.btn .cursor-ring{transform:scale(.55)}
+  .cursor.btn .dot{transform:scale(0)}
+  .cursor.open .cursor-ring{transform:scale(1.9); background:var(--cobalt); border-color:var(--cobalt)}
+  .cursor.open .dot{transform:scale(0)}
+  .cursor.open .cur-label{transform:scale(1)}
+  @media (pointer:fine){
+    html, body, a, button, input, select, summary{cursor:none}
+    .cursor{display:block}
+  }
+
+  @media (max-width:767px){
+    .topbar{height:64px; padding:0 16px}
+    .tb-right{display:none}
+    .logo-zh{font-size:17px}
+    .logo-en{font-size:7.5px}
+    .lbl{font-size:9px}
+    main{padding:0 18px 10px}
+    .hero{padding-top:2vh}
+    .hero-title{font-size:42px}
+    .kicker{margin-bottom:16px}
+    .ask-row{flex-direction:column; align-items:stretch; gap:10px}
+    .ask-btn{height:40px}
+    .toolbar{justify-content:flex-start}
+    .tabs{flex-wrap:wrap}
+    .result-inner{padding:20px 18px}
+    .qtext{font-size:19px}
+    .answer{font-size:16px}
+    .hit-text{font-size:12px}
+    .foot{padding:0 18px 18px; font-size:9px}
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *, *::before, *::after{animation:none !important; transition:none !important}
+    .hero-title{transform:none}
+    .cursor{display:none !important}
+    html, body, a, button, input, select, summary{cursor:auto}
+  }
+</style>
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+<div class="cursor" id="cursor" aria-hidden="true">
+  <div class="cursor-ring">
+    <i class="dot"></i>
+    <span class="cur-label">ASK<br>问</span>
+  </div>
+</div>
+
+<header class="topbar">
+  <div class="tb-left"><span class="lbl box">INDEX / 问答库</span></div>
+  <div class="logo">
+    <div class="logo-zh">智慧家庭问答</div>
+    <div class="logo-en">GD CABLE · RAG</div>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="kicker lbl">GUANGDONG CABLE ／ 公开资料语料库</div>
+    <h1 class="hero-mask"><span class="hero-title">智慧家庭 <em>·</em> 问答</span></h1>
+  </section>
+
+  <section class="ask-card" aria-label="提问">
+    <div class="ask-row">
+      <textarea id="q" rows="1" placeholder="问点什么…… 比如：数字家庭有哪些业务？" aria-label="问题"></textarea>
+      <button id="ask" class="btn-box ask-btn" aria-label="提问">ASK <span class="ask-sub">/ 提问</span></button>
+    </div>
+    <div class="toolbar">
+      <nav class="tabs" id="modeTabs" aria-label="检索方式">
+        <span class="indicator" id="indicator"></span>
+        <button class="tab lbl active" data-mode="hybrid+rerank">混合 + 重排</button>
+        <button class="tab lbl" data-mode="hybrid">混合 RRF</button>
+        <button class="tab lbl" data-mode="vector">向量</button>
+        <button class="tab lbl" data-mode="bm25">BM25</button>
+      </nav>
+      <label class="topk lbl">TOP K
+        <select id="topk"><option>3</option><option selected>5</option><option>8</option></select>
+      </label>
+    </div>
+    <div class="examples" id="examples"></div>
+  </section>
+
+  <section class="result hidden" id="resultCard" aria-live="polite">
+    <div class="result-inner">
+      <div class="qhead">
+        <div class="lbl qlabel">QUESTION</div>
+        <div class="qmask"><div class="qtext" id="qShow"></div></div>
+      </div>
+      <div class="badges" id="badges"></div>
+      <div class="answer-wrap" id="answerWrap">
+        <div class="answer" id="answer"></div>
+      </div>
+      <div id="citations"></div>
+      <details class="sources" id="sourcesWrap">
+        <summary class="lbl">SOURCES / 检索命中 <span id="sourcesCount"></span></summary>
+        <div class="hits" id="sources"></div>
+      </details>
+    </div>
+  </section>
+</main>
+
+<footer class="foot lbl">
+  <span>© 广东广电网络 · 智慧家庭 RAG</span>
+</footer>
+
+<script>
+const EXAMPLES = [
+  "数字家庭有哪些业务？",
+  "Tapo 摄像头怎么重置？",
+  "U点组网 WIFI6 路由器标准资费是多少？",
+  "广东广电的高清直播有多少套频道？",
+  "今天北京天气怎么样？"
+];
+
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+function mdLite(text) {
+  let h = esc(text || "");
+  h = h.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
+  h = h.replace(/\[(\d+)\]/g, '<span class="cite">[$1]</span>');
+  return h;
+}
+
+function initExamples() {
+  $("examples").innerHTML = EXAMPLES.map(q =>
+    `<button class="ex" data-q="${esc(q)}">${esc(q)}</button>`).join("");
+  $("examples").querySelectorAll(".ex").forEach(el => {
+    el.addEventListener("click", () => { $("q").value = el.dataset.q; ask(); });
+  });
+}
+
+/* ---------- mode tabs with sliding cobalt indicator ---------- */
+const tabs = [...document.querySelectorAll(".tab")];
+let currentMode = "hybrid+rerank";
+function moveIndicator() {
+  const active = tabs.find(t => t.classList.contains("active"));
+  if (!active) return;
+  $("indicator").style.width = active.offsetWidth + "px";
+  $("indicator").style.transform = "translateX(" + active.offsetLeft + "px)";
+}
+function setMode(btn) {
+  tabs.forEach(t => t.classList.toggle("active", t === btn));
+  currentMode = btn.dataset.mode;
+  moveIndicator();
+}
+tabs.forEach(t => t.addEventListener("click", () => setMode(t)));
+window.addEventListener("resize", moveIndicator);
+window.addEventListener("load", moveIndicator);
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(moveIndicator);
+
+function scoreChips(h) {
+  const s = [];
+  if (h.rerank != null) s.push(`rerank ${Number(h.rerank).toFixed(2)}`);
+  if (h.score != null && h.rerank == null) s.push(`score ${Number(h.score).toFixed(4)}`);
+  if (h.bm25 != null) s.push(`bm25 ${Number(h.bm25).toFixed(2)}`);
+  if (h.vector != null) s.push(`vec ${Number(h.vector).toFixed(3)}`);
+  return s.map(x => `<span>${esc(x)}</span>`).join("");
+}
+
+function animateIn() {
+  if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const ease = "cubic-bezier(.2,.8,.2,1)";
+  [["resultCard", [{clipPath:"inset(0 0 100% 0)"}, {clipPath:"inset(0 0 0 0)"}]],
+   ["qShow", [{transform:"translateY(110%)"}, {transform:"translateY(0)"}]],
+   ["answer", [{clipPath:"inset(0 0 100% 0)"}, {clipPath:"inset(0 0 0 0)"}]]
+  ].forEach(([id, frames]) => {
+    const el = $(id);
+    if (el.animate) {
+      el.getAnimations().forEach(a => a.cancel());
+      el.animate(frames, {duration: 650, easing: ease, fill: "both"});
+    }
+  });
+}
+
+function render(r) {
+  $("resultCard").classList.remove("hidden");
+  $("qShow").textContent = "Q：" + r.question;
+  let badges = [];
+  if (r.refused) badges.push(`<span class="badge bad">已拒答</span>`);
+  if (r.llm_used) badges.push(`<span class="badge ok">LLM 生成</span>`);
+  else if (!r.refused) badges.push(`<span class="badge warn">抽取式兜底</span>`);
+  if (r.elapsed_ms != null) badges.push(`<span class="badge">${r.elapsed_ms} ms</span>`);
+  if (r.refuse_reason) badges.push(`<span class="badge">${esc(r.refuse_reason)}</span>`);
+  $("badges").innerHTML = badges.join("");
+  $("answer").innerHTML = mdLite(r.answer || "");
+
+  const cits = r.citations || [];
+  if (cits.length) {
+    $("citations").innerHTML = '<div class="cite-list">' + cits.map(c => {
+      const page = c.page ? " · p." + c.page : "";
+      return `<a class="cite-item" href="${esc(c.url)}" target="_blank" rel="noreferrer">
+        <span class="cite-num">[${c.index}]</span>
+        <span><span class="cite-main">《${esc(c.title)}》</span><span class="cite-meta">${esc(c.vendor)}${esc(page)}</span></span>
+      </a>`;
+    }).join("") + "</div>";
+  } else { $("citations").innerHTML = ""; }
+
+  const hits = r.hits || [];
+  $("sourcesCount").textContent = `（${hits.length}）`;
+  $("sources").innerHTML = hits.map(h => {
+    const page = h.page ? " · p." + h.page : "";
+    const txt = (h.text || "").slice(0, 520);
+    return `<div class="hit">
+      <div class="hit-top"><span class="hit-id lbl">${esc(h.chunk_id)}</span><div class="scores">${scoreChips(h)}</div></div>
+      <div class="hit-title">${esc(h.title)}</div>
+      <div class="hit-meta lbl">${esc(h.vendor)}${esc(page)}${h.url ? ` · <a href="${esc(h.url)}" target="_blank" rel="noreferrer">原文</a>` : ""}</div>
+      <div class="hit-text">${esc(txt)}${(h.text || "").length > 520 ? "…" : ""}</div>
+    </div>`;
+  }).join("");
+  animateIn();
+}
+
+async function ask() {
+  const q = $("q").value.trim();
+  if (!q) return;
+  const modeSel = currentMode;
+  const rerank = modeSel === "hybrid+rerank";
+  const mode = rerank ? "hybrid" : modeSel;
+  $("ask").disabled = true;
+  $("resultCard").classList.remove("hidden");
+  $("qShow").textContent = "Q：" + q;
+  $("badges").innerHTML = `<span class="badge">${esc(modeSel)}</span>`;
+  $("answer").innerHTML = `<span class="loading">检索中…（CPU 上重排约 10 秒）</span>`;
+  $("citations").innerHTML = "";
+  $("sources").innerHTML = "";
+  $("sourcesWrap").open = false;
+  $("sourcesCount").textContent = "";
+  animateIn();
+  try {
+    const resp = await fetch("/api/answer", {
+      method: "POST", headers: {"Content-Type": "application/json"},
+      body: JSON.stringify({question: q, mode: mode, rerank: rerank, topk: Number($("topk").value), rerank_topn: 20})
+    });
+    const data = await resp.json();
+    if (!resp.ok || data.error) throw new Error(data.error || ("HTTP " + resp.status));
+    render(data);
+  } catch (e) {
+    $("answer").innerHTML = `<span class="err">出错了：${esc(e.message)}</span>`;
+  } finally {
+    $("ask").disabled = false;
+  }
+}
+
+/* ---------- custom cursor ---------- */
+const fine = window.matchMedia && window.matchMedia("(pointer: fine)").matches;
+const cursor = $("cursor");
+let mx = -100, my = -100, cx = -100, cy = -100, lastT = 0;
+if (fine) {
+  window.addEventListener("pointermove", e => { mx = e.clientX; my = e.clientY; });
+  document.addEventListener("pointerover", e => {
+    const t = e.target.closest("button, a, select, summary, input, textarea");
+    cursor.classList.remove("btn", "open");
+    if (!t) return;
+    if (t.id === "ask" || t.id === "q") cursor.classList.add("open");
+    else cursor.classList.add("btn");
+  });
+  const tick = (now) => {
+    const dt = Math.min(0.05, (now - lastT) / 1000 || 0.016);
+    lastT = now;
+    const k = 1 - Math.exp(-16 * dt);
+    cx += (mx - cx) * k;
+    cy += (my - cy) * k;
+    cursor.style.transform = `translate3d(${cx}px, ${cy}px, 0)`;
+    requestAnimationFrame(tick);
+  };
+  requestAnimationFrame(tick);
+}
+
+/* auto-grow textarea */
+$("q").addEventListener("input", () => {
+  const el = $("q");
+  el.style.height = "auto";
+  el.style.height = Math.min(el.scrollHeight, 160) + "px";
+});
+
+initExamples();
+$("ask").addEventListener("click", ask);
+$("q").addEventListener("keydown", (e) => {
+  if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); ask(); }
+});
+
+// deep link: /?q=问题&mode=hybrid|bm25|vector|hybrid+rerank
+const __params = new URLSearchParams(location.search);
+if (__params.get("q")) {
+  $("q").value = __params.get("q");
+  const m = __params.get("mode");
+  if (m) {
+    const btn = tabs.find(t => t.dataset.mode === m);
+    if (btn) setMode(btn);
+  }
+  setTimeout(ask, 250);
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,89 @@
+{
+  "total_chunks": 128,
+  "by_source_type": {
+    "gcable_official": 77,
+    "vendor_manual": 51
+  },
+  "chars_total": 49230,
+  "chars_avg": 384.6,
+  "chars_median": 469.0,
+  "chars_min": 45,
+  "chars_max": 575,
+  "params": {
+    "target": 450,
+    "max_len": 700,
+    "overlap_sents": 1
+  },
+  "skipped_docs": [
+    {
+      "id": "gd-003",
+      "title": "广电5G",
+      "reason": "empty"
+    },
+    {
+      "id": "gd-007",
+      "title": "增值点播",
+      "reason": "empty"
+    },
+    {
+      "id": "gd-009",
+      "title": "U点家庭服务器",
+      "reason": "image_only"
+    },
+    {
+      "id": "gd-010",
+      "title": "U点安防",
+      "reason": "image_only"
+    },
+    {
+      "id": "gd-011",
+      "title": "谷豆TVAPP",
+      "reason": "image_only"
+    },
+    {
+      "id": "gd-012",
+      "title": "高清机顶盒",
+      "reason": "image_only"
+    },
+    {
+      "id": "gd-013",
+      "title": "新数字家庭",
+      "reason": "image_only"
+    },
+    {
+      "id": "gd-014",
+      "title": "弘智科技",
+      "reason": "image_only"
+    },
+    {
+      "id": "gd-110",
+      "title": "民有所呼、我必有应｜2026年广东广电网络“总经理服务日”暖心行动纪实（四）",
+      "reason": "image_only"
+    },
+    {
+      "id": "gd-111",
+      "title": "民有所呼、我必有应｜2026年广东广电网络“总经理服务日”暖心行动纪实（三）",
+      "reason": "image_only"
+    },
+    {
+      "id": "gd-113",
+      "title": "民有所呼、我必有应｜2026年广东广电网络“总经理服务日”暖心行动纪实（二）",
+      "reason": "image_only"
+    },
+    {
+      "id": "gd-116",
+      "title": "关于开展全省家庭宽带惠民提速活动的公告",
+      "reason": "image_only"
+    },
+    {
+      "id": "vd-002",
+      "title": "西蒙 E6 系列产品手册",
+      "reason": "image_only_pdf"
+    },
+    {
+      "id": "vd-003",
+      "title": "西蒙 i6 Air 产品手册",
+      "reason": "image_only_pdf"
+    }
+  ]
+}
